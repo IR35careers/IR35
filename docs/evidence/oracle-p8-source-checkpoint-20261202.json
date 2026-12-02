@@ -1,0 +1,161 @@
+{
+  "crossSpawn": {
+    "evaluatorOrWorkflowChanged": false,
+    "exceptionsAdded": false,
+    "focusedProofPredatesPublicNODE_ENVTestFixtureAddition": true,
+    "focusedTests": 23,
+    "installedAndAudited": true,
+    "lockChangeFields": [
+      "version",
+      "resolved",
+      "integrity"
+    ],
+    "lockedVersion": "7.1.0",
+    "manifestSHA256": "6db5ea7356fd674206e41b1bd001f40f14bc851ed3c2d1dea3e2a9b2ce2fa30f",
+    "packageJsonChanged": false,
+    "parentMajorChanged": false,
+    "steps": [
+      {
+        "errorCode": null,
+        "exitCode": 0,
+        "name": "ci",
+        "rawWithheld": false,
+        "seconds": 446.847
+      },
+      {
+        "errorCode": null,
+        "exitCode": 0,
+        "name": "focused",
+        "rawWithheld": false,
+        "seconds": 25.599
+      },
+      {
+        "errorCode": null,
+        "exitCode": 0,
+        "name": "audit",
+        "rawWithheld": false,
+        "seconds": 8.667
+      }
+    ],
+    "testFixtureAdditionSubsequentlyTypecheckedAndLinted": true
+  },
+  "currentHostedChecks": "PENDING_FOR_UNPUBLISHED_COMBINED_SOURCE",
+  "cutover": false,
+  "exceptionRetirement": {
+    "activeExceptions": [],
+    "archiveSHA256": "a8eaa449a863fde157218634963e4e855fd729c229095c0e5a930ea3145cc810",
+    "historicalExpiryNotExtended": true
+  },
+  "focusedSubsets": [
+    {
+      "manifestSHA256": "b81b989e6348a24f4160b5bc811b20cfd3c6310d01aa38a431f4a5d8a49e6984",
+      "name": "same-head-image-handoff",
+      "nativeExecution": false,
+      "scope": "Recorded synthetic/fake-only subset; counts overlap and are not a full-suite total.",
+      "status": "PASS",
+      "tests": 38
+    },
+    {
+      "manifestSHA256": "85d7a4ffa363d510836c60f5863ff4afb182d0feaed41026cb5c7181703cad50",
+      "name": "owned-guest-actions",
+      "nativeExecution": false,
+      "scope": "Recorded synthetic/fake-only subset; counts overlap and are not a full-suite total.",
+      "status": "PASS",
+      "tests": 52
+    },
+    {
+      "manifestSHA256": "e0cb3b58239dba0327789df5a9ae95ba44e935fe7e1829afd78113da7ac2fe64",
+      "name": "owned-guest-session-and-inert-entry",
+      "nativeExecution": false,
+      "scope": "Recorded synthetic/fake-only subset; counts overlap and are not a full-suite total.",
+      "status": "PASS",
+      "tests": 31
+    },
+    {
+      "manifestSHA256": "f37c175ae6d739765a198e5b95e2d2f9d829ead9bfc945b8688f70dd57053f10",
+      "name": "windows-coordinator-contract-and-browser-bridge",
+      "nativeExecution": false,
+      "scope": "Recorded synthetic/fake-only subset; counts overlap and are not a full-suite total.",
+      "status": "PASS",
+      "tests": 54
+    },
+    {
+      "manifestSHA256": "95cb6dfeb7fab589bacf693fc08c9919963a969aef9fba3c7fa8720298500a5c",
+      "name": "ssh-and-relay-owned-cleanup",
+      "nativeExecution": false,
+      "scope": "Recorded synthetic/fake-only subset; counts overlap and are not a full-suite total.",
+      "status": "PASS",
+      "tests": 50
+    }
+  ],
+  "historicalBackupControlPlane": {
+    "backupOrRestoreProven": false,
+    "manifestSHA256": "d01c66458c1a96b46fcbff35d95bbccf1b4a9e9695adf615d79babbae0b1eee0",
+    "mayReplay": false,
+    "slotUsed": true,
+    "status": "PASS"
+  },
+  "historicalExactCommitCI": {
+    "proofInheritedByCurrentSource": false,
+    "sha": "1215e91a1736d89ee674eda6236828dc37d100c0",
+    "successfulGitHubChecks": 11
+  },
+  "localFullHelperSuite": {
+    "completedTestCount": null,
+    "deadlineSeconds": 180,
+    "inventoriedDependencies": 3197,
+    "inventoriedDependenciesUnchanged": true,
+    "inventoryIsWholeRepository": false,
+    "manifestSHA256": "ba296e772499969db8611211c84c6e234f1a0f054a5853f638e366bae1da07dd",
+    "seconds": 180.106,
+    "status": "FAIL"
+  },
+  "nativeExecutionRequested": false,
+  "nativeImageAndQaFamiliesConsumedInThisContinuation": false,
+  "ownerCutoverPhrase": "RECEIVED_2026_11_26_NOT_A_SAFETY_WAIVER",
+  "phaseComplete": false,
+  "productionDataDnsProviderIamOrSecretValueChanges": false,
+  "recordedAt": "2026-12-02T15:53:39.392646+00:00",
+  "remainingExecutionGates": [
+    "complete backup snapshot/capacity/nightly runner",
+    "complete owned restore/local-age/verification/cleanup coordinator",
+    "same-head evidence-aware reverse context and complete reverse drill",
+    "monitoring publisher/alarms/disk installer",
+    "owner decision on unattended usage observation scope",
+    "current whole-source hosted suite",
+    "actual current-image and owned writable QA",
+    "encrypted upload/full restore",
+    "current Always Free eligibility",
+    "complete source-writer fence and fresh final copy",
+    "provider/DNS/human release gates"
+  ],
+  "scope": "SOURCE_OBSERVATIONS_AND_KNOWN_EXECUTION_GAPS_NOT_MIGRATION_SIGNOFF",
+  "version": 1,
+  "web": {
+    "manifestSHA256": "8f49015bed5a8a1ec62e91c09a746d8963980ff58d0cecba46cb082ef8a1fd56",
+    "status": "PASS",
+    "steps": [
+      {
+        "exitCode": 0,
+        "name": "typecheck",
+        "redacted": false,
+        "seconds": 45.758,
+        "timedOut": false
+      },
+      {
+        "exitCode": 0,
+        "name": "lint",
+        "redacted": false,
+        "seconds": 131.284,
+        "timedOut": false
+      },
+      {
+        "exitCode": 0,
+        "name": "build",
+        "redacted": false,
+        "seconds": 108.942,
+        "timedOut": false
+      }
+    ]
+  }
+}

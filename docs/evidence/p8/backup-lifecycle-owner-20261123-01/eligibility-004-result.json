@@ -1,0 +1,38 @@
+{
+  "a1MemoryGB": "12.0",
+  "a1OCPU": "2.0",
+  "account": {
+    "activeUserMatch": true,
+    "auth": "security_token",
+    "homeRegion": "uk-london-1",
+    "regionStatus": "READY",
+    "signedTenancyMatch": true,
+    "subscriptions": [
+      {
+        "paymentModel": "FREE_TRIAL",
+        "state": "ACTIVE"
+      }
+    ]
+  },
+  "billingType": "LIMITED_FREE",
+  "bucket": {
+    "autoTiering": "Disabled",
+    "bucket": "ir35-backups",
+    "customerManagedKey": false,
+    "replicationEnabled": false,
+    "status": "PASS",
+    "storageTier": "Standard",
+    "versioning": "Disabled"
+  },
+  "createGateGranted": false,
+  "exactObjectBytes": 0,
+  "inventoryCheckedAt": "2026-11-27T17:13:31.086407+00:00",
+  "inventorySHA256": "1071801fd2e3fecf6bb707be8b68217fb13df46b279be7c83c725823204073c1",
+  "liveVolumeGB": "150",
+  "maximumAgeSeconds": 300,
+  "newPaidResources": 0,
+  "realTimeZeroBillProven": false,
+  "resource": "ir35-backups-lifecycle",
+  "shape": "VM.Standard.A1.Flex",
+  "status": "PASS"
+}

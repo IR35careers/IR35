@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "date": "2026-12-02",
+  "scope": "COMPATIBLE_SOURCE_SECURITY_REPAIR_NOT_MIGRATION_SIGNOFF",
+  "advisory": "GHSA-37g9-w4hg-h9qr",
+  "advisorySource": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+  "lockSHA256": "63d9a939ad734649849953e88ed60806d5e4ff37fe75f835500814d76b7f0cef",
+  "newRegressionTestSHA256": "8ba23a15749d2b2f8a6404c2df9140d4d14140f50639f66e3751fabf28a61ac7",
+  "resolutions": [
+    {"path": "node_modules/ws", "before": "7.5.13", "after": "7.5.14", "consumer": "lighthouse", "unchangedRange": "^7.0.0"},
+    {"path": "node_modules/puppeteer-core/node_modules/ws", "before": "8.22.0", "after": "8.23.0", "consumer": "puppeteer-core", "unchangedRange": "^8.22.0"}
+  ],
+  "changedLockFieldsOnly": ["version", "resolved", "integrity"],
+  "parentOrPackageJsonOrOverrideOrExceptionOrWorkflowChange": false,
+  "observations": {
+    "initialInstall": {"status": "PASS", "seconds": 22.102, "scriptsDisabled": true},
+    "initialNewFixture": {"status": "FAIL_PRESERVED", "manifestSHA256": "4ccab4e78086e51eff9d35a0d490140af670d9f6aa8b184cd84e6ccaa5fe9c68", "cause": "New test expected Buffer for ws7 text; actual existing ws7 API emits string."},
+    "repair": {"manifestSHA256": "dd36a13b3bbaeae45a23548b2e290865c4c14df6aba2aab66c322b882443d6ae", "sourceUnchanged": true, "focusedTests": 27, "focusedSeconds": 8.167, "auditSeconds": 11.705, "signaturesSeconds": 79.617, "status": "PASS"},
+    "priorPublicationGate": {"status": "FAIL_PRESERVED", "focused": "PASS_36", "sourceAndHistoryScan": "PASS", "freshAudit": "FAIL_WS_ADVISORY", "signatures": "NOT_RUN"}
+  },
+  "newTestScope": "Actual installed caller resolutions and exactly one owned IPv4-loopback message and automatic ping/pong per major, with owned cleanup; no external peer or flood fixture.",
+  "activeAuditExceptions": [],
+  "oldAssertionsOrTimeoutsChanged": false,
+  "currentCompleteHostedSuite": "PENDING",
+  "nativeExecution": false,
+  "phaseComplete": false,
+  "productionOrDnsOrIamOrSecretChanges": false,
+  "ownerCutoverPhrase": "RECEIVED_2026_11_26_NOT_A_SAFETY_WAIVER"
+}

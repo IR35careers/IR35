@@ -1,0 +1,41 @@
+CREATE CHECK: compartment; IAM/quota control-plane, no VM/shape/volume allocation. Always Free/no service charge; London ACTIVE Free Trial freshly verified; future ceiling A1 2OCPU/12GB, live150GB, five backups, Standard object8GB. Existing GBP1 budget verified; no production/upgrade/cutover. specSHA256=de7a56f6cb09d2fd6ba77efe956095a9b1382546db6c53fade4132af8877d71d
+WAIT: compartment not yet visible; next read in 5s; no create retry.
+WAIT: compartment not yet visible; next read in 10s; no create retry.
+WAIT: compartment not yet visible; next read in 20s; no create retry.
+WAIT: compartment not yet visible; next read in 40s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 45s; no create retry.
+CREATE CHECK: compartment; IAM/quota control-plane, no VM/shape/volume allocation. Always Free/no service charge; London ACTIVE Free Trial freshly verified; future ceiling A1 2OCPU/12GB, live150GB, five backups, Standard object8GB. Existing GBP1 budget verified; no production/upgrade/cutover. specSHA256=d275a978fbed9a1b73355ea2878bb78d4f61ecdaca512bfb6390a815a1c65ddd
+PASS: compartment independently read back ACTIVE; owner-only journal saved. OCID=ocid1.compartment.oc1..controlledfixture01
+PASS: compartment independently read back ACTIVE; owner-only journal saved. OCID=ocid1.compartment.oc1..controlledfixture01
+PASS: compartment independently read back ACTIVE; owner-only journal saved. OCID=ocid1.compartment.oc1..controlledfixture01
+CREATE CHECK: compartment; IAM/quota control-plane, no VM/shape/volume allocation. Always Free/no service charge; London ACTIVE Free Trial freshly verified; future ceiling A1 2OCPU/12GB, live150GB, five backups, Standard object8GB. Existing GBP1 budget verified; no production/upgrade/cutover. specSHA256=0e5f6b7535cfe672f4688160d7fb9f5f1fbd835b2674a84b0dd71dea466fad16
+WAIT: compartment not yet visible; next read in 5s; no create retry.
+PASS: compartment independently read back ACTIVE; owner-only journal saved. OCID=ocid1.compartment.oc1..controlledfixture01
+CREATE CHECK: compartment; IAM/quota control-plane, no VM/shape/volume allocation. Always Free/no service charge; London ACTIVE Free Trial freshly verified; future ceiling A1 2OCPU/12GB, live150GB, five backups, Standard object8GB. Existing GBP1 budget verified; no production/upgrade/cutover. specSHA256=ccea2fc2081591d004ab1d19ce6ce3cd2c3f6bf4e5c83d9848b4614a838873dd
+WAIT: compartment not yet visible; next read in 5s; no create retry.
+WAIT: compartment not yet visible; next read in 10s; no create retry.
+WAIT: compartment not yet visible; next read in 20s; no create retry.
+WAIT: compartment not yet visible; next read in 40s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 60s; no create retry.
+WAIT: compartment not yet visible; next read in 45s; no create retry.
+WAIT: quota-effective not yet visible; next read in 5s; no create retry.
+PASS: root quota listed ACTIVE and effective child/AD limits are2/12/150; aggregate free envelope unchanged.
+CREATE CHECK: ONE free Bastion session, TTL1800, existing A1 2OCPU/12GB/150GB only, approved VM private22; no Bastion/IAM/network/secret/production changes.
+CREATE CHECK: ONE free Bastion session, TTL1800, existing A1 2OCPU/12GB/150GB only, approved VM private22; no Bastion/IAM/network/secret/production changes.
+CREATE CHECK: ONE free Bastion session, TTL1800, existing A1 2OCPU/12GB/150GB only, approved VM private22; no Bastion/IAM/network/secret/production changes.
+CREATE CHECK: ONE free Bastion session, TTL1800, existing A1 2OCPU/12GB/150GB only, approved VM private22; no Bastion/IAM/network/secret/production changes.

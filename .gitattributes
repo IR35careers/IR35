@@ -38,3 +38,7 @@ docs/evidence/oracle-p8-session-keeper-source-20261126.json -text
 docs/evidence/p8/readonly-free-reconciliation-20261126-repair01/** -text
 docs/evidence/oracle-readonly-repair-preflight-20261126.md -text
 docs/evidence/oracle-p8-publication-prechecks-20261127.json -text
+security/audit-exceptions-retired-20261130.json -text
+docs/evidence/p8/backup-lifecycle-owner-20261123-01/** -text
+docs/evidence/p8-current-source-hermetic-20261130-01/** -text
+docs/evidence/oracle-p8-source-checkpoint-20261202.json -text

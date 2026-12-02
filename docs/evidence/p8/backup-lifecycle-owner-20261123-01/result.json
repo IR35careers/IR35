@@ -1,0 +1,50 @@
+{
+  "backupUploaded": false,
+  "checkedAt": "2026-11-27T17:17:33.317875+00:00",
+  "cutover": false,
+  "freeInventory": {
+    "checkedAt": "2026-11-27T16:33:42.207553+00:00",
+    "cloudWrites": 0,
+    "cutover": false,
+    "keyOrIAMChanges": 0,
+    "objectStorageReads": 14,
+    "ociReads": 42,
+    "phaseComplete": false,
+    "readOnly": true,
+    "status": "PASS"
+  },
+  "lifecycleConfigured": true,
+  "lifecycleCreated": true,
+  "nativeRetryAllowed": false,
+  "phaseComplete": false,
+  "policyTexts": {
+    "service": [
+      "Allow service objectstorage-uk-london-1 to manage object-family in compartment id ocid1.compartment.oc1..aaaaaaaa3k65nsyhjrq3gcjs5gvdvdnpdty3x4ktk6m3drs7dfgnsdmwh3nq where request.permission='BUCKET_INSPECT'",
+      "Allow service objectstorage-uk-london-1 to manage object-family in compartment id ocid1.compartment.oc1..aaaaaaaa3k65nsyhjrq3gcjs5gvdvdnpdty3x4ktk6m3drs7dfgnsdmwh3nq where all {target.bucket.name='ir35-backups', any {request.permission='BUCKET_READ', request.permission='OBJECT_INSPECT', request.permission='OBJECT_DELETE'}}"
+    ],
+    "vm": "Allow dynamic-group ir35-backup-vm to manage objects in compartment id ocid1.compartment.oc1..aaaaaaaa3k65nsyhjrq3gcjs5gvdvdnpdty3x4ktk6m3drs7dfgnsdmwh3nq where all {target.bucket.name='ir35-backups', any {request.permission='OBJECT_CREATE', request.permission='OBJECT_INSPECT', request.permission='OBJECT_READ'}}"
+  },
+  "productionChanges": 0,
+  "resources": [
+    {
+      "created": true,
+      "id": "ocid1.dynamicgroup.oc1..aaaaaaaaibpseuq4l5bjkwzxmervdblzbqmqjf7zjezxxzsfd3ugssp6ugxq",
+      "name": "ir35-backup-vm"
+    },
+    {
+      "created": true,
+      "id": "ocid1.policy.oc1..aaaaaaaakode3x4c7h4gnik2snbqrnxs6mg7eg6agpwc5ikdvt24g5uomhoa",
+      "name": "ir35-backup-object-access"
+    },
+    {
+      "created": true,
+      "id": "ocid1.policy.oc1..aaaaaaaa55o4s3lgv34cq2e6f5jk33m5mkys46evjim6usyxfhmxwo4x57hq",
+      "name": "ir35-backup-lifecycle-service"
+    }
+  ],
+  "restoreProven": false,
+  "runIdentity": "backup-lifecycle-owner-20261123-01",
+  "status": "PASS",
+  "timerInstalled": false,
+  "vmChanges": 0
+}

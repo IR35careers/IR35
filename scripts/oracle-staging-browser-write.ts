@@ -112,6 +112,36 @@ export interface OwnedQaNativeBindings {
   requestMagicLink(): Promise<{ accepted: true; accountVerified: true; smtpSink: true }>;
   /** Actual independent SQL/queue/receipt observation, not a supplied expected row. */
   terminal(jobId: string): Promise<unknown>;
+  /** Optional for old callers; required by the owning native bridge. The token
+   * is RAM-only and must be verified by the owned GoTrue user endpoint before
+   * a named-user PostgreSQL CDC subscription, never a service-role substitute. */
+  onAuthenticated?(accessToken: string): Promise<{ subscribed: true; namedUserVerified: true; rlsRead: true; tokenPersisted: false }>;
+}
+
+export async function beginOwnedBrowserCdc(page: Pick<Page, "evaluate">, native: OwnedQaNativeBindings) {
+  if (!native.onAuthenticated) return { configured: false };
+  let token = "";
+  try {
+    // getSupabase() uses the installed SDK's unmodified default storage key:
+    // sb-<first hostname label>-auth-token. Read ONLY this ephemeral fixture's
+    // exact key; never enumerate browser storage or export its refresh token.
+    const observed = await page.evaluate(({ key, account }) => {
+      try {
+        const raw = localStorage.getItem(key); if (!raw) return null;
+        const value = JSON.parse(raw) as { access_token?: unknown; user?: { email?: unknown; aud?: unknown } };
+        if (value?.user?.email !== account || value.user.aud !== "authenticated" || typeof value.access_token !== "string") return null;
+        return value.access_token;
+      } catch { return null; }
+    }, { key: "sb-staging-auth-token", account: QA_ACCOUNT });
+    const checked = z.string().min(32).max(8192).regex(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/).safeParse(observed);
+    if (!checked.success) throw new WriteQaError("OwnedNamedBrowserSessionRequired");
+    token = checked.data;
+    const proof = await native.onAuthenticated(token);
+    if (proof?.subscribed !== true || proof.namedUserVerified !== true || proof.rlsRead !== true || proof.tokenPersisted !== false)
+      throw new WriteQaError("ActualNamedUserCdcSubscriptionRequired");
+    return { configured: true };
+  } catch { throw new WriteQaError("OwnedBrowserCdcFailed_RawWithheld"); }
+  finally { token = ""; }
 }
 
 function requireNativeBindings(value: OwnedQaNativeBindings | undefined): asserts value is OwnedQaNativeBindings {
@@ -216,6 +246,7 @@ export async function runOwnedBrowserJourneys(input: unknown, native: OwnedQaNat
       await page.waitForURL(QA_ORIGIN + "/dashboard");
       // Explicit API-request + actual browser callback, never a fabricated UI button.
     });
+    await beginOwnedBrowserCdc(page, native);
     await record("job-search", async () => {
       await pageGate(page, "/jobs");
       const response = observeResponse(page, reply => new URL(reply.url()).pathname === "/api/jobs/search"

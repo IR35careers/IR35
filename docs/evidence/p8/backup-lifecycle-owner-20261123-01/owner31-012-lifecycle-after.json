@@ -1,0 +1,33 @@
+{
+  "expiryExecutionProven": false,
+  "items": [
+    {
+      "action": "DELETE",
+      "isEnabled": true,
+      "name": "ir35-daily-expiry",
+      "objectNameFilter": {
+        "inclusionPrefixes": [
+          "ir35-backups-v1/daily/"
+        ]
+      },
+      "target": "objects",
+      "timeAmount": 7,
+      "timeUnit": "DAYS"
+    },
+    {
+      "action": "DELETE",
+      "isEnabled": true,
+      "name": "ir35-weekly-expiry",
+      "objectNameFilter": {
+        "inclusionPrefixes": [
+          "ir35-backups-v1/weekly/"
+        ]
+      },
+      "target": "objects",
+      "timeAmount": 28,
+      "timeUnit": "DAYS"
+    }
+  ],
+  "status": "PASS",
+  "vmDeleteGranted": false
+}

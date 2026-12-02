@@ -1,0 +1,15 @@
+{
+  "approval": "23Nov-one-new-bounded-lifecycle-attempt",
+  "assertionsChanged": false,
+  "auth": "SecurityToken",
+  "cloudOnly": true,
+  "diagnosisManifestSHA256": "13f617824baff855a86c85c7d75b981e1f0c3f0d68c4069c37727ad6ff60b0db",
+  "fixedPermissionProtocol": "reviewed-owner31-unchanged",
+  "nativeRetryAllowed": false,
+  "observerPermissions": false,
+  "previousFailureManifestSHA256": "b39704ad9a0aa340b2f93bb43c15cf9086868138eb63923f94d0d3f1cf73a0b2",
+  "previousSlotReplayed": false,
+  "previousUsedSlot": "backup-lifecycle-owner-20261031-01",
+  "runIdentity": "backup-lifecycle-owner-20261123-01",
+  "vmOperations": 0
+}

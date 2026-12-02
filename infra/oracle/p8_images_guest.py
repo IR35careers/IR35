@@ -114,12 +114,15 @@ def image_probe(runtime, tag, kind):
             'probe': observed, 'runtimeDeployed': False, 'networkNoneProbe': True}
 
 
-def run(data, runtime):
+def run(data, runtime, *, source_claim=None):
     prepared(data); require_prepared(data)
     sha = data.get('sourceSHA', '')
     if not re.fullmatch('[a-f0-9]{40}', sha): raise RuntimeError('ExactCommittedImageSourceRequired')
     if p8_image_policy.hosted_checks(data['hostedChecks'], sha)['status'] != 'PASS': raise RuntimeError('ExactHostedGreenRequired')
     root = ROOT / '.env.p8-webmock-images01'
+    if source_claim is not None:
+        from p8_images_current_guest import verified_root
+        root = verified_root(data, source_claim)
     if root.exists() or root.is_symlink(): raise RuntimeError('P8ImageJournalAlreadyExists_NoReplay')
     root.mkdir(mode=0o700); os.chown(root, 1002, 1002)
     steps = Steps(Store(root, uid=1002))

@@ -1,0 +1,8 @@
+{
+  "createGateGranted": false,
+  "exactStorageRequired": true,
+  "fullInventoryRequired": true,
+  "maximumAgeSeconds": 300,
+  "readOnly": true,
+  "resource": "ir35-backup-vm"
+}

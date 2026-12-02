@@ -1,0 +1,6 @@
+{
+  "operation": "create-lifecycle",
+  "readOnly": false,
+  "region": "uk-london-1",
+  "scope": "owner31-single-bounded-run"
+}

@@ -1,0 +1,28 @@
+{
+  "child-policies": [
+    {
+      "definitionSHA256": "efea4ed7f6c4e037024f379ad686e5e5749b16dd73b176963fb95076528a4964",
+      "id": "ocid1.policy.oc1..aaaaaaaakode3x4c7h4gnik2snbqrnxs6mg7eg6agpwc5ikdvt24g5uomhoa",
+      "name": "ir35-backup-object-access"
+    }
+  ],
+  "groups": [
+    {
+      "definitionSHA256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "id": "ocid1.dynamicgroup.oc1..aaaaaaaaibpseuq4l5bjkwzxmervdblzbqmqjf7zjezxxzsfd3ugssp6ugxq",
+      "name": "ir35-backup-vm"
+    }
+  ],
+  "root-policies": [
+    {
+      "definitionSHA256": "6897388d8e2f213c9c7ee7f9f997fc41328fcd9b692eb4c07a003bb7dc018698",
+      "id": "ocid1.policy.oc1..aaaaaaaa55o4s3lgv34cq2e6f5jk33m5mkys46evjim6usyxfhmxwo4x57hq",
+      "name": "ir35-backup-lifecycle-service"
+    },
+    {
+      "definitionSHA256": "41836268722951511409c9ba1dd2a8b2d293f06e16a9beb7bb694f2302842e9a",
+      "id": "ocid1.policy.oc1..aaaaaaaasuuh6fsyhrwe4bxsd4vueicqhlwbik2sf6bqdidzh26o7vdvd5gq",
+      "name": "Tenant Admin Policy"
+    }
+  ]
+}
