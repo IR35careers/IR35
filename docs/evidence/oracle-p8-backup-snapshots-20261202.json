@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "date": "2026-12-02",
+  "scope": "READ_ONLY_SNAPSHOT_KEEPER_SOURCE_COMPONENT_NOT_NATIVE_BACKUP_PROOF",
+  "sourceBase": "d76af11bb5550db85e303008492b2a3b729f2fcd",
+  "files": {
+    "infra/oracle/backup_snapshots.py": "ef1d926a2a1da326732b8ca0e6cf936f0c151a4d8be1a357102f8664e6bb7a30",
+    "infra/oracle/tests/test_backup_snapshots.py": "e6875a2162d834becc7084c66e6a3b3e84303dd5ca5de9f77b633ef9263d3fa6"
+  },
+  "focusedObservation": {
+    "status": "PASS",
+    "tests": 21,
+    "seconds": 1.791,
+    "sourceUnchanged": true,
+    "freshHome": true,
+    "nativeRequests": 0,
+    "privateStatePassed": false,
+    "mockAndOwnedLocalProcessesOnly": true,
+    "manifestSHA256": "7c00d79e7b1152b92b591848bf2e66fb91714f382b71fc1a4c293f2f18caf460"
+  },
+  "api": "with backup_snapshots.exported_snapshots() as lease: pass lease.snapshots to the fixed producers; lease.check() before accepting results; context exit requires both normal rollbacks and zero exits.",
+  "fixedDatabases": ["ir35_p5_app", "postgres"],
+  "transaction": "REPEATABLE READ READ ONLY",
+  "postgresMajor": 17,
+  "inheritedEnvironment": false,
+  "privateCredentialsReadOrLogged": false,
+  "inertCloseCanPass": false,
+  "forcedCleanupCanPass": false,
+  "forcedClientReapingProvesDatabaseBackendClosed": false,
+  "independentSnapshotsNotSharedCrossDatabaseSnapshot": true,
+  "writerFenceOrGlobalsOrStorageConsistencyProven": false,
+  "wholeCurrentSuiteOrNativeBackupOrRestoreProven": false,
+  "nightlyRunnerInstalledOrEnabled": false,
+  "phaseComplete": false,
+  "productionDataDnsProviderIamOrSecretValueChanges": false
+}

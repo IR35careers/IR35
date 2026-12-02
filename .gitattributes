@@ -42,3 +42,6 @@ security/audit-exceptions-retired-20261130.json -text
 docs/evidence/p8/backup-lifecycle-owner-20261123-01/** -text
 docs/evidence/p8-current-source-hermetic-20261130-01/** -text
 docs/evidence/oracle-p8-source-checkpoint-20261202.json -text
+infra/oracle/backup_snapshots.py text eol=lf
+infra/oracle/tests/test_backup_snapshots.py text eol=lf
+docs/evidence/oracle-p8-backup-snapshots-20261202.json -text
