@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "audit-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit-stdout.log",
+      "sha256": "086f2b14a9a6653c62e8e508ad86fe712b4a6a86bd7b00fa9640808e09522ed9"
+    },
+    {
+      "name": "focused-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "focused-stdout.log",
+      "sha256": "b65c3f729bd289bec2789d06151985bda7812a2f708d6c5b00f4b0e643d85ab6"
+    },
+    {
+      "name": "intent.json",
+      "sha256": "d3175b87a154a10e8197d3c090fed17958a618ab252eb818bb6b7ed92c7f3efd"
+    },
+    {
+      "name": "result.json",
+      "sha256": "eb8227db089428edeadad3c6e243723eeaf0b9dca095b400436a837051b0ad9b"
+    },
+    {
+      "name": "source-after.json",
+      "sha256": "2dc83d5487109177935ab1ad92df0d7a8b554009223a73a49103ced1d3809343"
+    },
+    {
+      "name": "source-before.json",
+      "sha256": "2dc83d5487109177935ab1ad92df0d7a8b554009223a73a49103ced1d3809343"
+    }
+  ]
+}

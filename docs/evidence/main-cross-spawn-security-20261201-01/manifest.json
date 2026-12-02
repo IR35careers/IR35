@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "result.json",
+      "sha256": "9ba2ef2c2c6327b3231872b8c3de7bce299c69ab260e6b8f70f1d4258ec01c3f"
+    },
+    {
+      "name": "source-after.json",
+      "sha256": "e402c31bc698e3a3844f4daa820efb03b8dd01028f51e9ba59e52ed5f5d16c0a"
+    },
+    {
+      "name": "source-before.json",
+      "sha256": "e402c31bc698e3a3844f4daa820efb03b8dd01028f51e9ba59e52ed5f5d16c0a"
+    }
+  ]
+}

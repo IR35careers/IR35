@@ -1,0 +1,43 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/cross-spawn-security.test.ts > patched cross-spawn in existing consumers > preserves the actual sync API without a shell or inherited credentials
+AssertionError: expected null to be undefined
+
+- Expected:
+undefined
+
++ Received:
+null
+
+ ❯ tests/unit/cross-spawn-security.test.ts:98:26
+     96|       env: environment(), shell: false, windowsHide: true, encoding: "…
+     97|     });
+     98|     expect(result.error).toBeUndefined(); expect(result.status).toBe(0…
+       |                          ^
+     99|     expect(result.stderr).toBe(""); expect(JSON.parse(result.stdout)).…
+    100|   }, 20_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/cross-spawn-security.test.ts > patched cross-spawn in existing consumers > round-trips harmless owned batch %* arguments without environment expansion
+AssertionError: expected null to be undefined
+
+- Expected:
+undefined
+
++ Received:
+null
+
+ ❯ tests/unit/cross-spawn-security.test.ts:110:28
+    108|       const result = crossSpawn.sync(command, args, { cwd: root, env: …
+    109|         encoding: "utf8", timeout: 10_000, maxBuffer: 4096 });
+    110|       expect(result.error).toBeUndefined(); expect(result.status).toBe…
+       |                            ^
+    111|       expect(result.stderr).toBe(""); expect(JSON.parse(result.stdout)…
+    112|     });
+ ❯ withOwnedDirectory tests/unit/cross-spawn-security.test.ts:25:16
+ ❯ tests/unit/cross-spawn-security.test.ts:103:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

@@ -1,0 +1,13 @@
+{
+  "step": "unit",
+  "command": [
+    "pinned-node",
+    "pinned-npm11.19-cli",
+    "run",
+    "test:unit",
+    "--",
+    "--maxWorkers=1",
+    "--no-file-parallelism"
+  ],
+  "startedAt": "2026-12-01T17:37:39.213Z"
+}

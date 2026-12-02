@@ -1,0 +1,5 @@
+
+> ir35careers@1.0.0 security:audit
+> tsx scripts/security-audit.ts
+
+Dependency audit passed with only the explicitly listed, unexpired exceptions (if any).

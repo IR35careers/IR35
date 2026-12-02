@@ -1,0 +1,10 @@
+{
+  "step": "signatures",
+  "command": [
+    "pinned-node",
+    "pinned-npm11.19-cli",
+    "audit",
+    "signatures"
+  ],
+  "startedAt": "2026-12-01T17:41:48.041Z"
+}

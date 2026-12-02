@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "lint-intent.json",
+      "sha256": "c43a2eb29d5fe733f843bc9dff6bba8add349c6b9754c0b65bb4875f1dd22a3a"
+    },
+    {
+      "name": "lint-stdout.log",
+      "sha256": "15c6f4e6a3c55650a063e45aec73faed7b98d07bcc5f536e026db445b605e0cd"
+    },
+    {
+      "name": "lint-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "lint-result.json",
+      "sha256": "40ac03238da430c421fe4b1beac1d199ea7fde738a8df4ca51420c95244e5fc9"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "signatures-intent.json",
+      "sha256": "8561db5d43f84485736de431c2d2e91e15a4adb668e2e0ce6cd795d38d83d4da"
+    },
+    {
+      "name": "signatures-stdout.log",
+      "sha256": "accb2a683236c6678318ec5698fec886cea769dac57239441cc5e577e25d7ba1"
+    },
+    {
+      "name": "signatures-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "signatures-result.json",
+      "sha256": "a4a9a7ed7026bafefd8bff39b3474daa221ff728e03cd5e28a38d1404b7d2d15"
+    }
+  ]
+}

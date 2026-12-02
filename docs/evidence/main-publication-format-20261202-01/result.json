@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "afterSHA256": "73040251e08bdec9160d07366adb1731b377560b074b44067b0709319330ccc7",
+  "afterBytes": 7669,
+  "appendingOneLfReconstructsExactBeforeBytes": true,
+  "semanticEdits": 0,
+  "historicalArchiveOrSealedEvidenceEdited": false
+}

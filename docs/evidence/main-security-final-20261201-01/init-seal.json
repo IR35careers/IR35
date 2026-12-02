@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "intent.json",
+      "sha256": "58a6504e06b78590c1f200e7ce6396ff976d19807082f28da4f3804fe8c99898"
+    },
+    {
+      "name": "source-before.json",
+      "sha256": "5897892989fbc47b38a2a17a02ee74ad1bc4bc9c387addeb30f8690ff314c36d"
+    }
+  ]
+}

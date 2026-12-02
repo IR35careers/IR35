@@ -1,0 +1,10 @@
+{
+  "step": "audit",
+  "command": [
+    "pinned-node",
+    "pinned-npm11.19-cli",
+    "run",
+    "security:audit"
+  ],
+  "startedAt": "2026-12-01T17:41:27.809Z"
+}

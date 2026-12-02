@@ -1,0 +1,138 @@
+{
+  "versions": [
+    {
+      "name": "ws",
+      "version": "7.5.13",
+      "metadataSHA256": "326334fe50489629bc99b0a5c4a9fdb6bea32317c1541884edacea565b7235ca",
+      "tarballBytes": 29436,
+      "tarballSHA256": "f2d229b958dd0849a9001ebc207130711ca80d3fbe1353a97fde80c186fe02b7",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
+      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
+      "dependencies": null,
+      "optionalDependencies": null,
+      "peerDependencies": {
+        "bufferutil": "^4.0.1",
+        "utf-8-validate": "^5.0.2"
+      },
+      "peerDependenciesMeta": {
+        "bufferutil": {
+          "optional": true
+        },
+        "utf-8-validate": {
+          "optional": true
+        }
+      },
+      "engines": {
+        "node": ">=8.3.0"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "ws",
+      "version": "7.5.14",
+      "metadataSHA256": "9ed8dc93730ad257d77ef81d964fd3f46fa2f5cdd771ab95e60a165d3335e3ba",
+      "tarballBytes": 29666,
+      "tarballSHA256": "64e7e02ddd98d39a90ced6c9301a4b580102ee1849512fa6cf16c8a5506884bf",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+      "dependencies": null,
+      "optionalDependencies": null,
+      "peerDependencies": {
+        "bufferutil": "^4.0.1",
+        "utf-8-validate": "^5.0.2"
+      },
+      "peerDependenciesMeta": {
+        "bufferutil": {
+          "optional": true
+        },
+        "utf-8-validate": {
+          "optional": true
+        }
+      },
+      "engines": {
+        "node": ">=8.3.0"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "ws",
+      "version": "8.22.0",
+      "metadataSHA256": "19e46c25aee0f363b5ee023af66ac3800482c18741cc95f236ba1fe15f1db039",
+      "tarballBytes": 35094,
+      "tarballSHA256": "ca9b3798b2e11ce8fac6713f50ef0501aa12b09b330623c1dc409dff94e7abc8",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.22.0.tgz",
+      "integrity": "sha512-Ydggc987+RO0AnWtZ/7Wq9FtNvcrL1b/RO0ud9mWjUPgDrsAAwQSF51sm2hm1XofbU/4jkpGEsLFsZZxU+1DOg==",
+      "dependencies": null,
+      "optionalDependencies": null,
+      "peerDependencies": {
+        "bufferutil": "^4.0.1",
+        "utf-8-validate": ">=5.0.2"
+      },
+      "peerDependenciesMeta": {
+        "bufferutil": {
+          "optional": true
+        },
+        "utf-8-validate": {
+          "optional": true
+        }
+      },
+      "engines": {
+        "node": ">=10.0.0"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "ws",
+      "version": "8.23.0",
+      "metadataSHA256": "689697b6d96ccc36f6b216542be0130e90b37067dff0b40fdd6e1c7a9549cfce",
+      "tarballBytes": 35696,
+      "tarballSHA256": "b8bd105a274ae9ca114f8c6ce4d9dbb0c764fe5118ba633c557e1703e297c587",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.0.tgz",
+      "integrity": "sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==",
+      "dependencies": null,
+      "optionalDependencies": null,
+      "peerDependencies": {
+        "bufferutil": "^4.0.1",
+        "utf-8-validate": ">=5.0.2"
+      },
+      "peerDependenciesMeta": {
+        "bufferutil": {
+          "optional": true
+        },
+        "utf-8-validate": {
+          "optional": true
+        }
+      },
+      "engines": {
+        "node": ">=10.0.0"
+      },
+      "license": "MIT"
+    }
+  ],
+  "comparisons": [
+    {
+      "from": "7.5.13",
+      "to": "7.5.14",
+      "metadataSame": {
+        "dependencies": true,
+        "optionalDependencies": true,
+        "peerDependencies": true,
+        "peerDependenciesMeta": true,
+        "engines": true,
+        "license": true
+      }
+    },
+    {
+      "from": "8.22.0",
+      "to": "8.23.0",
+      "metadataSame": {
+        "dependencies": true,
+        "optionalDependencies": true,
+        "peerDependencies": true,
+        "peerDependenciesMeta": true,
+        "engines": true,
+        "license": true
+      }
+    }
+  ]
+}

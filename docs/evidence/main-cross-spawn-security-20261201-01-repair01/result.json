@@ -1,0 +1,43 @@
+{
+  "status": "FAIL",
+  "worktree": "main",
+  "failure": "CrossSpawnCommandFailed_ci",
+  "stage": "ci",
+  "exceptionType": "Error",
+  "causeCode": null,
+  "steps": [
+    {
+      "name": "ci",
+      "exitCode": 4294963219,
+      "errorCode": null,
+      "seconds": 424.711,
+      "rawWithheld": false
+    }
+  ],
+  "sourceUnchanged": true,
+  "sourceSHA256": {
+    "package.json": "519f35ae743e1146043e488396176f2548924e1bdf3891113f94da80c818777e",
+    "package-lock.json": "845b2d47754cca2621660c86ed32f7f8c63161df2d1083fec18df1910223b680",
+    "scripts/security-audit.ts": "940266012ffeae6ab6e8f9ba3f5de9e291b545a08b61e45114e60483a71857f2",
+    "security/audit-exceptions.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "tests/unit/cross-spawn-security.test.ts": "33dd732651a5aafbbe4f0a25627a52874cbbab9f43f99aff2db8b822eeccb5a6",
+    "tests/unit/dependency-security.test.ts": "b74232c0fe21419281417c0a86585c5f4832389d0b22d7037572dd304be9a732",
+    "tests/unit/audit-exception-retirement.test.ts": "0027857ec9709cd559d877b94e2244489780387ea580b8d667f386ebfef1e792",
+    "tests/unit/minimatch-queue-compatibility.test.ts": "8f4e86534b5b3c691228bfdf08d1561bcc9cf2e9f4b4c17c945feb780807ba93",
+    "tests/unit/minimatch-resolution-security.test.ts": "2b46d2cf854ad125b77267c38af8d9f98d2c54ee8757d727ae2b109999c76046",
+    ".github/workflows/quality.yml": "60447298ccf3364bea4ca5cd097cf65142f1e63d13794647d3b3670cd01c7ed6",
+    ".github/workflows/codeql.yml": "dce9b5ab4d6a7298c478db5cbe594337d4e19340f8931b14a5bf69843a1f8f62",
+    ".github/workflows/oracle-arm64.yml": "30a7620df600107e16f7add63d8f00ecd0f53854f281ec3351b626f72e2d787f"
+  },
+  "onlyLockResolutionChanged": true,
+  "parentMajorChange": false,
+  "overrideAdded": false,
+  "exceptionAdded": false,
+  "evaluatorOrWorkflowChanged": false,
+  "assertionsOrTimeoutsChanged": false,
+  "credentialsPassed": 0,
+  "nativeCalls": 0,
+  "productionChanges": 0,
+  "commitOrPush": false,
+  "phaseComplete": false
+}

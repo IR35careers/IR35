@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "audit-intent.json",
+      "sha256": "b77f1def9ee628dde6052c53df3287be923d3e4ea3a85aecd71935ced252ed03"
+    },
+    {
+      "name": "audit-stdout.log",
+      "sha256": "086f2b14a9a6653c62e8e508ad86fe712b4a6a86bd7b00fa9640808e09522ed9"
+    },
+    {
+      "name": "audit-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit-result.json",
+      "sha256": "c43c667931bfa57afaa838fa6a89c5eb33b16f23c433209730621a28b4d2d4f6"
+    }
+  ]
+}

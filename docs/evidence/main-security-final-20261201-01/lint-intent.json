@@ -1,0 +1,10 @@
+{
+  "step": "lint",
+  "command": [
+    "pinned-node",
+    "pinned-npm11.19-cli",
+    "run",
+    "lint"
+  ],
+  "startedAt": "2026-12-01T17:35:09.970Z"
+}

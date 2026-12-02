@@ -1,0 +1,12 @@
+
+ RUN  v4.1.12 C:/ir35-security-main-20261125
+
+ ✓ tests/unit/audit-exception-retirement.test.ts (2 tests) 45ms
+ ✓ tests/unit/dependency-security.test.ts (9 tests) 11667ms
+     ✓ does not load argparse or sprintf-js through the actual Mammoth library entry  11587ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  12:06:34
+   Duration  20.43s (transform 652ms, setup 0ms, import 11.43s, tests 11.71s, environment 1ms)
+

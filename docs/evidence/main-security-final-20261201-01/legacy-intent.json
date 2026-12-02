@@ -1,0 +1,10 @@
+{
+  "step": "legacy",
+  "command": [
+    "pinned-node",
+    "pinned-npm11.19-cli",
+    "run",
+    "test:legacy"
+  ],
+  "startedAt": "2026-12-01T17:41:18.984Z"
+}

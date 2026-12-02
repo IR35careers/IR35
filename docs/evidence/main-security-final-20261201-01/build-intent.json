@@ -1,0 +1,10 @@
+{
+  "step": "build",
+  "command": [
+    "pinned-node",
+    "pinned-npm11.19-cli",
+    "run",
+    "build"
+  ],
+  "startedAt": "2026-12-01T17:39:40.348Z"
+}

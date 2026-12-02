@@ -1,0 +1,19 @@
+{
+  "step": "focused",
+  "argv": [
+    "C:\\ir35-security-main-20261125\\node_modules\\vitest\\vitest.mjs",
+    "run",
+    "--maxWorkers=1",
+    "--no-file-parallelism",
+    "tests/unit/dependency-security.test.ts",
+    "tests/unit/audit-exception-retirement.test.ts",
+    "tests/unit/cross-spawn-security.test.ts",
+    "tests/unit/minimatch-queue-compatibility.test.ts",
+    "tests/unit/minimatch-resolution-security.test.ts",
+    "tests/unit/ws-security.test.ts"
+  ],
+  "node": "22.23.5",
+  "npm": "11.19.0",
+  "freshHome": true,
+  "inheritedCredentials": false
+}

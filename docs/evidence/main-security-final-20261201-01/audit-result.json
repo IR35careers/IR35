@@ -1,0 +1,10 @@
+{
+  "step": "audit",
+  "status": "PASS",
+  "exitCode": 0,
+  "errorCode": null,
+  "seconds": 19.888,
+  "finishedAt": "2026-12-01T17:41:47.701Z",
+  "rawWithheld": false,
+  "sourceUnchanged": true
+}

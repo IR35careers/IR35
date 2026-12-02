@@ -44,7 +44,7 @@ describe("bounded dependency security exceptions", () => {
     expect(evaluateDependencyAudit(changed, lock, [exception], now).problems.length).toBeGreaterThan(0);
   });
   it("keeps the owner-approved list limited to the two exact advisories and versions", () => {
-    const approved = JSON.parse(readFileSync("security/audit-exceptions.json", "utf8"));
+    const approved = JSON.parse(readFileSync("security/audit-exceptions-retired-20261201.json", "utf8"));
     expect(approved.map((row: { advisory: string; versions: string[] }) => [row.advisory, row.versions])).toEqual([
       ["GHSA-vfj7-8cjw-p6xm", ["3.0.3"]], ["GHSA-hp3w-g68c-fv3c", ["1.0.3"]],
     ]);

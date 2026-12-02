@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "install-intent.json",
+      "sha256": "d2fed2de49aebca0dc261d4633e05cabf28c30a078b71cb8619b2c6cfcd2c498"
+    },
+    {
+      "name": "install-stdout.log",
+      "sha256": "5790ffb92becdd123f3f92e11c70ff89ace31f701b693cc19ff5cf92fa54225a"
+    },
+    {
+      "name": "install-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "install-result.json",
+      "sha256": "c1fb59c010ab0d6955c9547e1000faa4ad2ee7d5212a8e42abc2479e2e74e97a"
+    }
+  ]
+}

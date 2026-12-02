@@ -1,0 +1,137 @@
+
+> ir35careers@1.0.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 1198ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 38.5s
+  Running TypeScript ...
+  Finished TypeScript in 23.5s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/89) ...
+  Generating static pages using 7 workers (22/89) 
+  Generating static pages using 7 workers (44/89) 
+  Generating static pages using 7 workers (66/89) 
+✓ Generating static pages using 7 workers (89/89) in 4.9s
+  Finalizing page optimization ...
+
+Route (app)                                     Revalidate  Expire
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /.well-known/security.txt
+├ ƒ /about
+├ ƒ /accessibility
+├ ƒ /account
+├ ƒ /account/github
+├ ƒ /account/reset
+├ ƒ /admin
+├ ƒ /admin/login
+├ ƒ /ai-disclosure
+├ ƒ /alerts
+├ ƒ /analyse-job
+├ ƒ /analytics
+├ ƒ /api/account
+├ ƒ /api/admin
+├ ƒ /api/admin/session
+├ ƒ /api/applications/automation-consent
+├ ƒ /api/applications/browser-handoff
+├ ƒ /api/applications/dry-run
+├ ƒ /api/applications/prepare
+├ ƒ /api/applications/submission-status
+├ ƒ /api/applications/submit
+├ ƒ /api/applications/tailor
+├ ƒ /api/applications/worker/callback
+├ ƒ /api/applications/worker/claim
+├ ƒ /api/applications/worker/drain
+├ ƒ /api/applications/worker/email-action
+├ ƒ /api/applications/worker/portal-probe
+├ ƒ /api/applications/worker/recover
+├ ƒ /api/applications/worker/status
+├ ƒ /api/applications/worker/verification-code
+├ ƒ /api/auth/google
+├ ƒ /api/automation/apply-next
+├ ƒ /api/automation/run
+├ ƒ /api/billing/checkout
+├ ƒ /api/billing/portal
+├ ƒ /api/company-logo
+├ ƒ /api/contact
+├ ƒ /api/email/welcome
+├ ƒ /api/employer-destinations/verify
+├ ƒ /api/employers/onboard
+├ ƒ /api/feedback
+├ ƒ /api/integrations/billing/webhook
+├ ƒ /api/integrations/email/alias
+├ ƒ /api/integrations/email/inbound
+├ ƒ /api/integrations/email/inbox-sync
+├ ƒ /api/integrations/email/send
+├ ƒ /api/integrations/github/profile
+├ ƒ /api/integrations/status
+├ ƒ /api/internal/inbound-email-audit
+├ ƒ /api/jobs/[id]
+├ ƒ /api/jobs/preview
+├ ƒ /api/jobs/search
+├ ƒ /api/pipeline/fetch
+├ ƒ /api/queues/applications
+├ ƒ /api/resume/export
+├ ƒ /api/resume/parse
+├ ƒ /api/testing/application-runner-resume
+├ ○ /apple-icon.png
+├ ƒ /applications
+├ ƒ /applications/new/[jobId]
+├ ƒ /auth/callback
+├ ƒ /automation
+├ ƒ /beta
+├ ƒ /billing
+├ ƒ /billing-policy
+├ ƒ /blog
+├ ƒ /blog/[slug]
+├ ƒ /bug-bounty
+├ ƒ /changelog
+├ ƒ /connections
+├ ƒ /contact
+├ ƒ /contracts/[slug]
+├ ƒ /cookies
+├ ƒ /dashboard
+├ ƒ /delete-account
+├ ƒ /developers
+├ ƒ /employers
+├ ○ /icon.png
+├ ƒ /inbox
+├ ƒ /ir35-careers
+├ ƒ /job-listing-policy
+├ ƒ /jobs
+├ ƒ /jobs/[id]
+├ ƒ /jobs/[id]/resume
+├ ƒ /jobs/sources
+├ ○ /manifest.webmanifest
+├ ƒ /messaging
+├ ƒ /mobile
+├ ƒ /network
+├ ƒ /offline
+├ ƒ /onboarding
+├ ƒ /platforms
+├ ƒ /pricing
+├ ƒ /privacy
+├ ƒ /profile
+├ ƒ /research
+├ ƒ /resources
+├ ƒ /saved
+├ ƒ /security
+├ ƒ /settings
+├ ƒ /settings/connections
+├ ○ /sitemap.xml                                        5m      1y
+├ ƒ /stories
+├ ƒ /terms
+├ ƒ /testing/application-form
+├ ƒ /tools
+├ ƒ /tools/ir35-status
+└ ƒ /tools/take-home
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

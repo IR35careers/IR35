@@ -1,0 +1,24 @@
+{
+  "operation": "current-main-source-final-checks",
+  "priorProof": "docs/evidence/main-cross-spawn-focused-repair-20261201-01",
+  "priorManifestSHA256": "b101106fa8a98ed0f759272fffc036bdc35492848da2c0ea5fc05303d5d4a123",
+  "nodeVersion": "v22.23.5",
+  "npmVersion": "11.19.0",
+  "rootEnvironmentFiles": [
+    ".env.example",
+    ".env.local.example"
+  ],
+  "freshHome": true,
+  "inheritedCredentials": false,
+  "dependencyInstallRepeated": false,
+  "nativeVmCalls": 0,
+  "productionChanges": 0,
+  "commitOrPush": false,
+  "sourceScanRequiresExplicitRootIndexReview": true,
+  "fullUnitResourceOptions": [
+    "--maxWorkers=1",
+    "--no-file-parallelism"
+  ],
+  "oldAssertionsOrTimeoutsChanged": false,
+  "runnerSHA256": "2a847000de6747cacd13c92dfacb98cfa279e0019ec9e004d4e7fbff13741b21"
+}

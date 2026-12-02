@@ -1,0 +1,18 @@
+stderr | tests/unit/application-worker-callback-route.test.ts > cloud callback durable retry > leaves the durable queued task intact when queue publication fails
+application_worker_callback_failed { reason: 'Controlled publish outage' }
+
+stderr | tests/unit/auth-callback-sdk.test.ts > actual installed Supabase SDK callback (isolated mock transport) > exchanges a configured PKCE callback once, then uses the cached initialization result
+GoTrueClient@controlled-callback:1 (2.112.3) 2026-12-01T17:38:35.375Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+stderr | tests/unit/auth-callback-sdk.test.ts > actual installed Supabase SDK callback (isolated mock transport) > classifies SDK expired-link errors without any token/user request
+GoTrueClient@controlled-callback:2 (2.112.3) 2026-12-01T17:38:35.387Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+stderr | tests/unit/application-confirmed-email-route.test.ts > 'manual submit' verified email enforcement > rejects a missing identity before database access
+application_submit_auth_failed { reason: 'user_missing' }
+
+stderr | tests/unit/application-confirmed-email-route.test.ts > 'Auto Apply' verified email enforcement > allows provider-verified email email to reach existing checks, not a submission
+auto_apply_next_failed { type: 'Error' }
+
+stderr | tests/unit/application-confirmed-email-route.test.ts > 'Auto Apply' verified email enforcement > allows provider-verified google email to reach existing checks, not a submission
+auto_apply_next_failed { type: 'Error' }
+

@@ -1,0 +1,7 @@
+audited 688 packages in 40s
+
+688 packages have verified registry signatures
+
+158 packages have verified attestations
+(use --json --include-attestations to view attestation details)
+

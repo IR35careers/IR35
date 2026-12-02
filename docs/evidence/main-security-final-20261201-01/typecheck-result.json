@@ -1,0 +1,10 @@
+{
+  "step": "typecheck",
+  "status": "PASS",
+  "exitCode": 0,
+  "errorCode": null,
+  "seconds": 67.953,
+  "finishedAt": "2026-12-01T17:35:09.625Z",
+  "rawWithheld": false,
+  "sourceUnchanged": true
+}

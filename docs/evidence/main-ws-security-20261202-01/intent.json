@@ -1,0 +1,11 @@
+{
+  "operation": "compatible-ws-leaf-install-focused-audit-signatures",
+  "worktree": "main",
+  "registrySHA256": "9f43fed9c61d3ca1452028e40fc13f75bdf70fe4c079417dc1bc42af19c3fc4b",
+  "sourceBeforeSHA256": "c9be7ce85664efda372378225896bdd5f2e77333a45d6db4a41c7a12aee909d6",
+  "nativeVmCalls": 0,
+  "productionChanges": 0,
+  "oldTestsChanged": false,
+  "packageJsonChanged": false,
+  "envValuesOrCredentialsPassed": false
+}

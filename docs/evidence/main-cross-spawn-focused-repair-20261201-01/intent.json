@@ -1,0 +1,13 @@
+{
+  "operation": "new-cross-spawn-fixture-shape-repair",
+  "priorManifestSHA256": "7ca04cf2446466fbde592b4d42110374e3117ff147ddb435e4c95cad4b30e9c7",
+  "expectedShape": "success-error-null-in-both-original7.0.6-and-patched7.1.0",
+  "oldTestsOrTimeoutsChanged": false,
+  "dependencyInstallRepeated": false,
+  "credentialsPassed": 0,
+  "nativeVmCalls": 0,
+  "rootEnvironmentFiles": [
+    ".env.example",
+    ".env.local.example"
+  ]
+}

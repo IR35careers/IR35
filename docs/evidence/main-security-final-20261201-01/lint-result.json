@@ -1,0 +1,10 @@
+{
+  "step": "lint",
+  "status": "PASS",
+  "exitCode": 0,
+  "errorCode": null,
+  "seconds": 113.753,
+  "finishedAt": "2026-12-01T17:37:03.727Z",
+  "rawWithheld": false,
+  "sourceUnchanged": true
+}

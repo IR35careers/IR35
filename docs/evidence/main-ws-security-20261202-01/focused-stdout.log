@@ -1,0 +1,19 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mC:/ir35-security-main-20261125[39m
+
+ [32m✓[39m tests/unit/cross-spawn-security.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 594[2mms[22m[39m
+ [32m✓[39m tests/unit/minimatch-queue-compatibility.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1416[2mms[22m[39m
+     [33m[2m✓[22m[39m resolves the Queue consumer to the patched package without changing unaffected 3.x consumers [33m 373[2mms[22m[39m
+     [33m[2m✓[22m[39m preserves opaque publication data and delivery options with one mocked request [33m 984[2mms[22m[39m
+ [32m✓[39m tests/unit/ws-security.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 931[2mms[22m[39m
+     [33m[2m✓[22m[39m resolves each real caller to its compatible patched API [33m 732[2mms[22m[39m
+ [32m✓[39m tests/unit/dependency-security.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 5153[2mms[22m[39m
+     [33m[2m✓[22m[39m does not load argparse or sprintf-js through the actual Mammoth library entry [33m 5096[2mms[22m[39m
+ [32m✓[39m tests/unit/minimatch-resolution-security.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 156[2mms[22m[39m
+ [32m✓[39m tests/unit/audit-exception-retirement.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+[2m   Start at [22m 16:29:26
+[2m   Duration [22m 18.85s[2m (transform 290ms, setup 0ms, import 7.45s, tests 8.27s, environment 2ms)[22m
+
