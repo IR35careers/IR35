@@ -1,0 +1,12 @@
+
+> ir35careers@1.0.0 test:legacy
+> tsx scripts/test-processing.ts && tsx scripts/test-tax.ts && tsx scripts/test-aggregators.ts && tsx scripts/test-fetchers.ts
+
+
+100 passed, 0 failed
+
+19 passed, 0 failed
+
+33 passed, 0 failed
+
+47 passed, 0 failed

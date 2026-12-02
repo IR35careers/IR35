@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "worktree": "main",
+  "steps": [
+    {
+      "step": "install",
+      "status": "PASS",
+      "exitCode": 0,
+      "errorType": null,
+      "seconds": 14.55
+    },
+    {
+      "step": "focused",
+      "status": "PASS",
+      "exitCode": 0,
+      "errorType": null,
+      "seconds": 40.366
+    },
+    {
+      "step": "audit",
+      "status": "PASS",
+      "exitCode": 0,
+      "errorType": null,
+      "seconds": 9.792
+    },
+    {
+      "step": "signatures",
+      "status": "PASS",
+      "exitCode": 0,
+      "errorType": null,
+      "seconds": 41.116
+    }
+  ],
+  "failure": null,
+  "sourceUnchanged": true,
+  "fullBuildOrSuiteClaimed": false,
+  "hostedOrNativeProof": false,
+  "commitOrPush": false
+}

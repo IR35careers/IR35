@@ -1,0 +1,10 @@
+{
+  "step": "legacy",
+  "status": "PASS",
+  "exitCode": 0,
+  "errorCode": null,
+  "seconds": 8.282,
+  "finishedAt": "2026-12-01T17:41:27.274Z",
+  "rawWithheld": false,
+  "sourceUnchanged": true
+}

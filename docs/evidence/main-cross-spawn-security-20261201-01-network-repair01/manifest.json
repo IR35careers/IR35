@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "ci-intent.json",
+      "sha256": "07de68214d52318f6dc3513a84c38c361743aa77cdab0f059c97db4369569134"
+    },
+    {
+      "name": "ci-result.json",
+      "sha256": "57eb9952d6eebf8edb8b2aa62e52e0eac81fbfe709d0710ac7bb3fe536869726"
+    },
+    {
+      "name": "ci-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ci-stdout.log",
+      "sha256": "7ec6fd1f34bae9e5d66d7ec129b4c574b6f9a7bce13567f32659a5094455a90c"
+    },
+    {
+      "name": "focused-intent.json",
+      "sha256": "4c932b6e920f8b1011a46b98a8a574679ffb688c90bcee86a1d92b69b5c339cc"
+    },
+    {
+      "name": "focused-result.json",
+      "sha256": "9363f006a28612cb3ffa716b27ceaf3ea39b717ccd050356e9dad83d3d8e8e48"
+    },
+    {
+      "name": "focused-stderr.log",
+      "sha256": "69a065602f3c50cc0b556da786b088fffc9a35062cd48624c80a699bf1d7d5a6"
+    },
+    {
+      "name": "focused-stdout.log",
+      "sha256": "4cc0408a28563d7f1049d768821513d481edad3a8b9aa241c3423892bbd1da94"
+    },
+    {
+      "name": "preflight.json",
+      "sha256": "f6500cfd81b4c2a1f1c22ca66b7c5ce4f24c39550236faaf04b7330ed58e817f"
+    },
+    {
+      "name": "result.json",
+      "sha256": "9b4c4aa1a14af3a718941313f7fb354b5f06e29038f5d41ee49ad7812fa7a074"
+    },
+    {
+      "name": "source-after.json",
+      "sha256": "e402c31bc698e3a3844f4daa820efb03b8dd01028f51e9ba59e52ed5f5d16c0a"
+    },
+    {
+      "name": "source-before.json",
+      "sha256": "e402c31bc698e3a3844f4daa820efb03b8dd01028f51e9ba59e52ed5f5d16c0a"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "PINNED_NPM_CLI",
+    "ci",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund"
+  ],
+  "startedAt": "2026-12-01T12:21:25.540Z",
+  "deadlineSeconds": 900,
+  "environment": "CLEARED_ALLOWLIST_FRESH_HOME",
+  "credentialsPassed": 0,
+  "lifecycleScripts": "IGNORED",
+  "nativeCalls": 0
+}

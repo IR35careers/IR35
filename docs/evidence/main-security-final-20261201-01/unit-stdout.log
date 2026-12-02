@@ -1,0 +1,174 @@
+
+> ir35careers@1.0.0 test:unit
+> vitest run --maxWorkers=1 --no-file-parallelism
+
+
+ RUN  v4.1.12 C:/ir35-security-main-20261125
+
+ ✓ tests/unit/native-application-runner.test.ts (25 tests) 44ms
+ ✓ tests/unit/oracle-provisioning.test.ts (32 tests) 196ms
+ ✓ tests/unit/bot-handoff.test.ts (17 tests) 130ms
+ ✓ tests/unit/application-lifecycle-db.test.ts (15 tests) 10128ms
+     ✓ backfills contractor reports conservatively without deleting their original history  2485ms
+     ✓ backfills only unresolved aggregators, preserving resolved ATS, question and profile gates  3326ms
+ ✓ tests/unit/worker-maintenance.test.ts (21 tests) 162ms
+ ✓ tests/unit/oracle-worker-files.test.ts (16 tests) 29ms
+ ✓ tests/unit/seo-and-job-quality.test.ts (28 tests) 52ms
+ ✓ tests/unit/railway-queue.test.ts (19 tests) 74ms
+ ✓ tests/unit/ai-tailoring.test.ts (9 tests) 140ms
+ ✓ tests/unit/job-description.test.ts (27 tests) 74ms
+ ✓ tests/unit/application-source-resolution.test.ts (11 tests) 15ms
+ ✓ tests/unit/minimatch-queue-compatibility.test.ts (6 tests) 257ms
+ ✓ tests/unit/cross-spawn-security.test.ts (6 tests) 410ms
+ ✓ tests/unit/workspace-engine.test.ts (10 tests) 63ms
+ ✓ tests/unit/google-identity.test.ts (30 tests) 80ms
+ ✓ tests/unit/application-worker-callback-route.test.ts (8 tests) 77ms
+ ✓ tests/unit/application-action-blockers.test.ts (31 tests) 241ms
+ ✓ tests/unit/application-attention.test.ts (13 tests) 118ms
+ ✓ tests/unit/oracle-image-trust.test.ts (20 tests) 87ms
+ ✓ tests/unit/application-delivery-status.test.ts (8 tests) 27ms
+ ✓ tests/unit/resume-refinement.test.ts (9 tests) 59ms
+ ✓ tests/unit/application-submission.test.ts (6 tests) 79ms
+ ✓ tests/unit/employer-page-no-extension.test.ts (8 tests) 74ms
+ ✓ tests/unit/auth-confirmation.test.ts (21 tests) 40ms
+ ✓ tests/unit/oracle-producers.test.ts (12 tests) 89ms
+ ✓ tests/unit/aggregator-source-queries.test.ts (5 tests) 56ms
+ ✓ tests/unit/application-answer-text.test.ts (13 tests) 17ms
+ ✓ tests/unit/resend-verification-sync.test.ts (4 tests) 12ms
+ ✓ tests/unit/resume-profile-extraction.test.ts (6 tests) 55ms
+ ✓ tests/unit/resume-parse.test.ts (10 tests) 702ms
+     ✓ extracts identity from a real synthetic PDF with literal spaces, not technical headings  499ms
+ ✓ tests/unit/oracle-publisher.test.ts (12 tests) 49ms
+ ✓ tests/unit/application-notifications.test.ts (10 tests) 11ms
+ ✓ tests/unit/application-draft-edit.test.ts (8 tests) 189ms
+ ✓ tests/unit/railway-handler.test.ts (7 tests) 24ms
+ ✓ tests/unit/dependency-security.test.ts (9 tests) 244ms
+ ✓ tests/unit/resume-identity.test.ts (25 tests) 63ms
+ ✓ tests/unit/oracle-infra.test.ts (13 tests) 30ms
+ ✓ tests/unit/application-submission-state.test.ts (13 tests) 16ms
+ ✓ tests/unit/workspace-mail.test.ts (4 tests) 10ms
+ ✓ tests/unit/resume-analysis.test.ts (7 tests) 60ms
+ ✓ tests/unit/admin-host-routing.test.ts (9 tests) 19ms
+ ✓ tests/unit/application-worker-confirmed-email.test.ts (4 tests) 48ms
+ ✓ tests/unit/application-worker-executor.test.ts (3 tests) 34ms
+ ✓ tests/unit/auth-callback-sdk.test.ts (3 tests) 61ms
+ ✓ tests/unit/queue-permissions-db.test.ts (4 tests) 10235ms
+     ✓ publishes and owner-consumes work while rejecting consumption, DDL and private-data access by the producer  3482ms
+     ✓ catches an accidental UPDATE grant that would let the producer consume  2581ms
+     ✓ rejects a supposedly separate producer using the owner identity  2027ms
+     ✓ removes an unintended column UPDATE grant and verifies the effective ACL  2142ms
+ ✓ tests/unit/billing.test.ts (6 tests) 27ms
+ ✓ tests/unit/direct-ats-contract-sources.test.ts (4 tests) 62ms
+stdout | tests/unit/application-confirmed-email-route.test.ts > 'manual submit' verified email enforcement > allows provider-verified email email to reach existing checks, not a submission
+application_submit_stage {
+  applicationId: '00000000-0000-4000-8000-000000000002',
+  stage: 'authenticated'
+}
+
+stdout | tests/unit/application-confirmed-email-route.test.ts > 'manual submit' verified email enforcement > allows provider-verified google email to reach existing checks, not a submission
+application_submit_stage {
+  applicationId: '00000000-0000-4000-8000-000000000002',
+  stage: 'authenticated'
+}
+
+ ✓ tests/unit/application-confirmed-email-route.test.ts (12 tests) 67ms
+ ✓ tests/unit/oracle-publication.test.ts (14 tests) 33ms
+ ✓ tests/unit/minimatch-resolution-security.test.ts (3 tests) 51ms
+ ✓ tests/unit/auth-email-requests.test.ts (6 tests) 24ms
+ ✓ tests/unit/email-templates.test.ts (5 tests) 12ms
+ ✓ tests/unit/integration-status.test.ts (6 tests) 8ms
+ ✓ tests/unit/google-id-token-request.test.ts (8 tests) 13ms
+ ✓ tests/unit/application-packet-snapshot.test.ts (4 tests) 11ms
+ ✓ tests/unit/github-profile.test.ts (3 tests) 8ms
+ ✓ tests/unit/auto-apply.test.ts (5 tests) 7ms
+ ✓ tests/unit/application-worker-retry.test.ts (7 tests) 6ms
+ ✓ tests/unit/workspace-submission-attention.test.ts (4 tests) 8ms
+ ✓ tests/unit/source-registry.test.ts (5 tests) 24ms
+ ✓ tests/unit/admin-session.test.ts (7 tests) 34ms
+ ✓ tests/unit/email-message-display.test.ts (5 tests) 32ms
+ ✓ tests/unit/authenticated-fetch.test.ts (4 tests) 46ms
+ ✓ tests/unit/resend-inbound.test.ts (3 tests) 15ms
+ ✓ tests/unit/oracle-worker-claim.test.ts (9 tests) 49ms
+ ✓ tests/unit/application-lifecycle-ui.test.ts (4 tests) 11ms
+ ✓ tests/unit/application-worker-auth.test.ts (4 tests) 12ms
+ ✓ tests/unit/application-answer-memory.test.ts (3 tests) 7ms
+ ✓ tests/unit/admin-feedback.test.ts (5 tests) 7ms
+ ✓ tests/unit/application-worker-kick.test.ts (2 tests) 48ms
+ ✓ tests/unit/application-question-copy.test.ts (6 tests) 21ms
+ ✓ tests/unit/job-types.test.ts (6 tests) 94ms
+ ✓ tests/unit/application-cloud-queue.test.ts (4 tests) 16ms
+ ✓ tests/unit/analytics.test.ts (4 tests) 94ms
+ ✓ tests/unit/cv-file-validation.test.ts (4 tests) 84ms
+ ✓ tests/unit/application-continuation-destination.test.ts (4 tests) 6ms
+ ✓ tests/unit/resume-export.test.ts (2 tests) 290ms
+ ✓ tests/unit/ir35-provenance.test.ts (4 tests) 34ms
+ ✓ tests/unit/resume-export-route.test.ts (7 tests) 164ms
+ ✓ tests/unit/application-internal-resume.test.ts (2 tests) 12ms
+ ✓ tests/unit/local-tailoring.test.ts (3 tests) 63ms
+ ✓ tests/unit/audit-exception-retirement.test.ts (2 tests) 16ms
+ ✓ tests/unit/application-browser-handoff.test.ts (2 tests) 8ms
+ ✓ tests/unit/pipeline-conflict-deduplicator.test.ts (4 tests) 7ms
+ ✓ tests/unit/job-preview.test.ts (2 tests) 23ms
+ ✓ tests/unit/oracle-host-command.test.ts (3 tests) 11ms
+ ✓ tests/unit/supabase-config.test.ts (3 tests) 35ms
+ ✓ tests/unit/email-campaigns.test.ts (4 tests) 8ms
+ ✓ tests/unit/tax-calculator.test.ts (5 tests) 7ms
+ ✓ tests/unit/application-worker-destination.test.ts (5 tests) 7ms
+ ✓ tests/unit/employer-onboarding.test.ts (3 tests) 8ms
+ ✓ tests/unit/google-oauth.test.ts (4 tests) 7ms
+ ✓ tests/unit/submission-route.test.ts (3 tests) 6ms
+ ✓ tests/unit/application-runner-interruption.test.ts (3 tests) 12ms
+ ✓ tests/unit/application-progress.test.ts (4 tests) 4ms
+ ✓ tests/unit/email-action-link.test.ts (3 tests) 8ms
+ ✓ tests/unit/profile.test.ts (2 tests) 6ms
+ ✓ tests/unit/auto-apply-internal-auth.test.ts (2 tests) 16ms
+ ✓ tests/unit/job-search-filters.test.ts (4 tests) 7ms
+ ✓ tests/unit/application-message-transition.test.ts (5 tests) 12ms
+ ✓ tests/unit/application-worker-claim-recovery.test.ts (2 tests) 6ms
+ ✓ tests/unit/pending-verification-recovery.test.ts (3 tests) 7ms
+ ✓ tests/unit/application-form-dismissal.test.ts (4 tests) 7ms
+ ✓ tests/unit/application-portal-session.test.ts (2 tests) 13ms
+ ✓ tests/unit/security-migration.test.ts (4 tests) 10ms
+ ✓ tests/unit/featured-jobs.test.ts (2 tests) 9ms
+ ✓ tests/unit/launch-audience.test.ts (2 tests) 6ms
+ ✓ tests/unit/application-automation-consent.test.ts (2 tests) 69ms
+ ✓ tests/unit/application-profile-return.test.ts (3 tests) 5ms
+ ✓ tests/unit/inbound-email-audit-route.test.ts (3 tests) 41ms
+ ✓ tests/unit/network.test.ts (2 tests) 7ms
+ ✓ tests/unit/employer-destinations.test.ts (2 tests) 13ms
+ ✓ tests/unit/workspace-profile.test.ts (2 tests) 51ms
+ ✓ tests/unit/scheduled-auto-apply.test.ts (2 tests) 6ms
+ ✓ tests/unit/request-body-security.test.ts (3 tests) 42ms
+ ✓ tests/unit/seo.test.ts (2 tests) 6ms
+ ✓ tests/unit/alerts.test.ts (2 tests) 5ms
+ ✓ tests/unit/daily-application-limit.test.ts (3 tests) 7ms
+ ✓ tests/unit/application-worker-source-recovery.test.ts (2 tests) 7ms
+ ✓ tests/unit/email-verification-recipient.test.ts (3 tests) 6ms
+ ✓ tests/unit/application-worker-types.test.ts (3 tests) 4ms
+ ✓ tests/unit/application-runner-test-token.test.ts (2 tests) 9ms
+ ✓ tests/unit/public-url-security.test.ts (12 tests) 19ms
+ ✓ tests/unit/recruiter-reply.test.ts (3 tests) 6ms
+ ✓ tests/unit/company-brand.test.ts (3 tests) 8ms
+ ✓ tests/unit/portal-access.test.ts (2 tests) 4ms
+ ✓ tests/unit/email-verification-code.test.ts (2 tests) 5ms
+ ✓ tests/unit/google-analytics.test.ts (2 tests) 5ms
+ ✓ tests/unit/application-material-approval.test.ts (2 tests) 6ms
+ ✓ tests/unit/admin-application-run-status.test.ts (2 tests) 6ms
+ ✓ tests/unit/auth-routing.test.ts (3 tests) 5ms
+ ✓ tests/unit/release-rollout.test.ts (1 test) 13ms
+ ✓ tests/unit/response-body.test.ts (3 tests) 48ms
+ ✓ tests/unit/inbox-alias.test.ts (2 tests) 7ms
+ ✓ tests/unit/application-submission-failure.test.ts (2 tests) 6ms
+ ✓ tests/unit/google-auth-flow.test.ts (1 test) 5ms
+ ✓ tests/unit/pinned-https.test.ts (2 tests) 7ms
+ ✓ tests/unit/application-runner-runtime-config.test.ts (2 tests) 4ms
+ ✓ tests/unit/resume-text-normalisation.test.ts (2 tests) 4ms
+ ✓ tests/unit/pipeline-schedule.test.ts (3 tests) 27ms
+ ✓ tests/unit/auto-apply-daily-usage.test.ts (2 tests) 6ms
+ ✓ tests/unit/public-job-invalidation.test.ts (1 test) 11ms
+
+ Test Files  142 passed (142)
+      Tests  931 passed (931)
+   Start at  17:37:42
+   Duration  117.58s (transform 5.33s, setup 0ms, import 48.85s, tests 26.92s, environment 25ms)
+

@@ -1,0 +1,7 @@
+{
+  "operation": "one-final-lf-only-format",
+  "path": "tests/unit/cross-spawn-security.test.ts",
+  "beforeSHA256": "6668b65ec6ba32b75585fda4351966018438a11346d5a8c347661c793c61a501",
+  "beforeBytes": 7670,
+  "oldAssertionsChanged": false
+}

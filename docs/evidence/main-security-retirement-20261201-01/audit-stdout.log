@@ -1,0 +1,4 @@
+
+> ir35careers@1.0.0 security:audit
+> tsx scripts/security-audit.ts
+

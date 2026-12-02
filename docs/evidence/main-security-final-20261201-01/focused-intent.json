@@ -1,0 +1,14 @@
+{
+  "step": "focused",
+  "command": [
+    "pinned-node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/unit/cross-spawn-security.test.ts",
+    "tests/unit/dependency-security.test.ts",
+    "tests/unit/audit-exception-retirement.test.ts",
+    "tests/unit/minimatch-queue-compatibility.test.ts",
+    "tests/unit/minimatch-resolution-security.test.ts"
+  ],
+  "startedAt": "2026-12-01T17:37:04.243Z"
+}

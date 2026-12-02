@@ -1,0 +1,10 @@
+{
+  "step": "signatures",
+  "status": "PASS",
+  "exitCode": 0,
+  "errorCode": null,
+  "seconds": 46.618,
+  "finishedAt": "2026-12-01T17:42:34.662Z",
+  "rawWithheld": false,
+  "sourceUnchanged": true
+}

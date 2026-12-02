@@ -1,0 +1,24 @@
+{
+  "worktree": "main",
+  "registrySHA256": "9f43fed9c61d3ca1452028e40fc13f75bdf70fe4c079417dc1bc42af19c3fc4b",
+  "advisory": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+  "registryMethod": "GET",
+  "rootWs": {
+    "parent": "lighthouse",
+    "parentVersion": "13.5.0",
+    "range": "^7.0.0",
+    "old": "7.5.13",
+    "new": "7.5.14"
+  },
+  "nestedWsUnchanged": {
+    "parent": "puppeteer-core",
+    "parentVersion": "25.18.1",
+    "range": "^8.22.1",
+    "version": "8.23.0"
+  },
+  "lockSHA256": "a8de5dc68b96cb35cd86808f38239ed8f6023804ab2693aad30c123ccba713f8",
+  "newTestSHA256": "8ba23a15749d2b2f8a6404c2df9140d4d14140f50639f66e3751fabf28a61ac7",
+  "parentMajorOverrideWorkflowEvaluatorOrExceptionChanged": false,
+  "productionChanges": 0,
+  "nativeCalls": 0
+}

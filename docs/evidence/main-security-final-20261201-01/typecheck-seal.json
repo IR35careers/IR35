@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "typecheck-intent.json",
+      "sha256": "85105781fd0ce04168172962272b4c156fccae2d893f3cb2972e6922ab93f621"
+    },
+    {
+      "name": "typecheck-stdout.log",
+      "sha256": "5be8f2000896d92fecda00e2850c58f112f184a4ad71a2e0c43ecfbdd72c87cc"
+    },
+    {
+      "name": "typecheck-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "typecheck-result.json",
+      "sha256": "aa826c7bcb1a81b253ec9e176da4c62da6db9f1be0abc0ad0d9a41d83fcd2a99"
+    }
+  ]
+}

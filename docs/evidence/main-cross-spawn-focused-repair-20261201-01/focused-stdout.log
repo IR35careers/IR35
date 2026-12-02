@@ -1,0 +1,18 @@
+
+ RUN  v4.1.12 C:/ir35-security-main-20261125
+
+ ✓ tests/unit/minimatch-resolution-security.test.ts (3 tests) 140ms
+ ✓ tests/unit/audit-exception-retirement.test.ts (2 tests) 58ms
+ ✓ tests/unit/cross-spawn-security.test.ts (6 tests) 1283ms
+     ✓ round-trips harmless owned batch %* arguments without environment expansion  397ms
+     ✓ rejects unescapable line breaks before running an owned batch file  427ms
+ ✓ tests/unit/minimatch-queue-compatibility.test.ts (6 tests) 470ms
+     ✓ preserves opaque publication data and delivery options with one mocked request  303ms
+ ✓ tests/unit/dependency-security.test.ts (9 tests) 564ms
+     ✓ does not load argparse or sprintf-js through the actual Mammoth library entry  468ms
+
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+   Start at  12:39:59
+   Duration  2.51s (transform 799ms, setup 0ms, import 4.34s, tests 2.52s, environment 2ms)
+

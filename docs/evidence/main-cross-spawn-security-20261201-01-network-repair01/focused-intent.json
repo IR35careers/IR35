@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/unit/cross-spawn-security.test.ts",
+    "tests/unit/dependency-security.test.ts",
+    "tests/unit/audit-exception-retirement.test.ts",
+    "tests/unit/minimatch-queue-compatibility.test.ts",
+    "tests/unit/minimatch-resolution-security.test.ts"
+  ],
+  "startedAt": "2026-12-01T12:37:13.106Z",
+  "deadlineSeconds": 180,
+  "environment": "CLEARED_ALLOWLIST_FRESH_HOME",
+  "credentialsPassed": 0,
+  "lifecycleScripts": "NO_INSTALL",
+  "nativeCalls": 0
+}

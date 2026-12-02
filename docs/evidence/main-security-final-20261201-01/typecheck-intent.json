@@ -1,0 +1,10 @@
+{
+  "step": "typecheck",
+  "command": [
+    "pinned-node",
+    "pinned-npm11.19-cli",
+    "run",
+    "typecheck"
+  ],
+  "startedAt": "2026-12-01T17:34:01.669Z"
+}

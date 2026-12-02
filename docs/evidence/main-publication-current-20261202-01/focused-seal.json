@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "focused-intent.json",
+      "sha256": "9b13a893515536d8644f929ee486feeacd0b476a82d34f0a1e1623011e863e14"
+    },
+    {
+      "name": "focused-stdout.log",
+      "sha256": "1f5d02cc43f1e4b2a7e150ee24c625b0fd747c70fcc5f970dfd44cd4d873e5b6"
+    },
+    {
+      "name": "focused-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "focused-result.json",
+      "sha256": "e606c7e148b38ac9533c8d0b313767c983b70257e75073a6d84eb31d1d2f7cdd"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+
+ RUN  v4.1.12 C:/ir35-security-main-20261125
+
+ ✓ tests/unit/minimatch-resolution-security.test.ts (3 tests) 165ms
+ ❯ tests/unit/cross-spawn-security.test.ts (6 tests | 2 failed) 666ms
+     ✓ has no affected locked resolution and the installed package matches the patched lock 48ms
+     ✓ patches both the real production Queue-to-execa path and ESLint without a parent major or shim 31ms
+     ✓ preserves the actual default callable API with a native Node executable and public arguments 187ms
+     × preserves the actual sync API without a shell or inherited credentials 130ms
+     × round-trips harmless owned batch %* arguments without environment expansion 240ms
+     ✓ rejects unescapable line breaks before running an owned batch file 24ms
+ ✓ tests/unit/minimatch-queue-compatibility.test.ts (6 tests) 303ms
+ ✓ tests/unit/audit-exception-retirement.test.ts (2 tests) 28ms
+ ✓ tests/unit/dependency-security.test.ts (9 tests) 602ms
+     ✓ does not load argparse or sprintf-js through the actual Mammoth library entry  549ms
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 24 passed (26)
+   Start at  12:37:19
+   Duration  4.17s (transform 885ms, setup 0ms, import 7.98s, tests 1.76s, environment 2ms)
+

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "steps": [
+    {
+      "step": "focused",
+      "status": "PASS",
+      "exitCode": 0,
+      "errorType": null,
+      "seconds": 15.618
+    },
+    {
+      "step": "audit",
+      "status": "PASS",
+      "exitCode": 0,
+      "errorType": null,
+      "seconds": 8.758
+    },
+    {
+      "step": "signatures",
+      "status": "PASS",
+      "exitCode": 0,
+      "errorType": null,
+      "seconds": 42.136
+    }
+  ],
+  "failure": null,
+  "sourceUnchanged": true,
+  "oldFullUnitAndBuildNotReusedAsCurrent": true,
+  "fullHostedChecksStillRequired": true,
+  "stageCommitPushOrNativeCalls": 0
+}

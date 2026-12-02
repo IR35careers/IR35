@@ -1,2 +1,13 @@
 infra/oracle/*.sh text eol=lf
 docs/evidence/main-security-20261125T151320Z/** -text
+security/audit-exceptions-retired-20261201.json -text
+docs/evidence/main-security-retirement-20261201-01/** -text
+docs/evidence/main-cross-spawn-security-20261201-01/** -text
+docs/evidence/main-cross-spawn-security-20261201-01-repair01/** -text
+docs/evidence/main-cross-spawn-security-20261201-01-network-repair01/** -text
+docs/evidence/main-cross-spawn-focused-repair-20261201-01/** -text
+docs/evidence/main-security-final-20261201-01/** -text
+docs/evidence/main-ws-security-20261202-01/** -text
+docs/evidence/main-ws-registry-20261202-01/** -text
+docs/evidence/main-publication-format-20261202-01/** -text
+docs/evidence/main-publication-current-20261202-01/** -text

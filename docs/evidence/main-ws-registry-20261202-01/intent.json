@@ -1,0 +1,14 @@
+{
+  "operation": "compatible-ws-leaf-metadata-get-only",
+  "versions": [
+    "7.5.13",
+    "7.5.14",
+    "8.22.0",
+    "8.23.0"
+  ],
+  "advisory": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+  "method": "GET",
+  "credentials": false,
+  "vmCalls": 0,
+  "sourceChanges": 0
+}

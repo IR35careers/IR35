@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "unit-intent.json",
+      "sha256": "5621fe30e6f83e812630c0ebfed933fb193abee60926fa7808d34323533425e3"
+    },
+    {
+      "name": "unit-stdout.log",
+      "sha256": "0d1278a25e90209854a60a8d22ed773dbc35af154831ae174647a2107f807d2c"
+    },
+    {
+      "name": "unit-stderr.log",
+      "sha256": "af033c4028374f41058aa820d7d0316bfc5c2033581ab7860679893bae90b790"
+    },
+    {
+      "name": "unit-result.json",
+      "sha256": "bde690d8bc7e3c41f6ebc5d9da8b1b3d17baf15028f7b1152c652642712c972a"
+    }
+  ]
+}

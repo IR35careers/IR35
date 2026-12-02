@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "legacy-intent.json",
+      "sha256": "9650e776d675c26eaade87e9227de2c9ad6fbdb1e41350d8731984b9799226bb"
+    },
+    {
+      "name": "legacy-stdout.log",
+      "sha256": "16a05da68b226ecdce4a6bf19b499d5697e0b604c02dd4c84e9a8fb78768efc2"
+    },
+    {
+      "name": "legacy-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "legacy-result.json",
+      "sha256": "1baf4b9edb204d3a69a9a33b0450a4f9939f004f860895fd032bd7476bf48882"
+    }
+  ]
+}

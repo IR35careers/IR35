@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "name": "audit-intent.json",
+      "sha256": "db24504724e054c66f462a90d0db67d0e1a09e73e6f7b158318f90b857115888"
+    },
+    {
+      "name": "audit-result.json",
+      "sha256": "9b130ac0f856e0d900fb5c9c6520f85e5633c074a0c317048ec67b10b3a0cdfa"
+    },
+    {
+      "name": "audit-seal.json",
+      "sha256": "c2082ee5b264affb70f94ab62124c61ae537729c9fb418ff67019f4a1a45089f"
+    },
+    {
+      "name": "audit-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit-stdout.log",
+      "sha256": "086f2b14a9a6653c62e8e508ad86fe712b4a6a86bd7b00fa9640808e09522ed9"
+    },
+    {
+      "name": "focused-intent.json",
+      "sha256": "d9fe32b009e603dd0bf23dd6dcb9c766ec8afa74b0724e2c686cf0b60df4b642"
+    },
+    {
+      "name": "focused-result.json",
+      "sha256": "6e8066182d60eb07aaf9a6fbc87f1de5f3f84b09d251443fba1e704c34be46fc"
+    },
+    {
+      "name": "focused-seal.json",
+      "sha256": "f33de4cddfcd0e7a1b2a2afbd3a8a544c96531126fcd9fa8a57b891e55e2ef09"
+    },
+    {
+      "name": "focused-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "focused-stdout.log",
+      "sha256": "54ec8accf7af9684495289cf43bf49729852ce10bca105e2f7f4cd7559f337d5"
+    },
+    {
+      "name": "install-intent.json",
+      "sha256": "d2fed2de49aebca0dc261d4633e05cabf28c30a078b71cb8619b2c6cfcd2c498"
+    },
+    {
+      "name": "install-result.json",
+      "sha256": "c1fb59c010ab0d6955c9547e1000faa4ad2ee7d5212a8e42abc2479e2e74e97a"
+    },
+    {
+      "name": "install-seal.json",
+      "sha256": "f8811e5448cc39b50757e3ba252911f9947370957f9f75a3c2a1f130965a2187"
+    },
+    {
+      "name": "install-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "install-stdout.log",
+      "sha256": "5790ffb92becdd123f3f92e11c70ff89ace31f701b693cc19ff5cf92fa54225a"
+    },
+    {
+      "name": "intent.json",
+      "sha256": "3dbedd860884d49849482d1244bf307cd7cdbdced007a0b91bad5b674ccff5c7"
+    },
+    {
+      "name": "result.json",
+      "sha256": "cf882eb6e7c2bc267b60a901e6a5becf78b7ff5d14c890ed8d18d12de4ca86e8"
+    },
+    {
+      "name": "signatures-intent.json",
+      "sha256": "bec81548a16383b07f3b621a189fd2149d17f3298733fd6a25eb93c38a5189a1"
+    },
+    {
+      "name": "signatures-result.json",
+      "sha256": "0fa48d244172daf4afcfb3f21af03f85aad1cd6842a1e8dca981ad3da204da56"
+    },
+    {
+      "name": "signatures-seal.json",
+      "sha256": "bcc17450610b0d684186fc700b3066e21a346224fcded2e42cd463cac6e1435d"
+    },
+    {
+      "name": "signatures-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "signatures-stdout.log",
+      "sha256": "99b7bf1aa9f55e1cc7739ac7d392252eaaace972d187bfe62d640fc3c6b0a585"
+    },
+    {
+      "name": "source-after.json",
+      "sha256": "be1bb7590d92837866d9b74962594d4c3816f489016719af1af6dad1d739364c"
+    },
+    {
+      "name": "source-before.json",
+      "sha256": "be1bb7590d92837866d9b74962594d4c3816f489016719af1af6dad1d739364c"
+    }
+  ]
+}
