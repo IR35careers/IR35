@@ -120,6 +120,14 @@ jobs:
             sleep 3
           done
           exit 1
+      - name: Verify PostgreSQL 17 globals bootstrap on isolated disposable fixtures
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          fixture_image=$(docker inspect --format '{{.Image}}' "$POSTGRES_CONTAINER")
+          test "$(docker image inspect --format '{{.Architecture}}' "$fixture_image")" = amd64
+          python3 infra/oracle/pg17_role_restore_fixture.py --image "$fixture_image"
       - name: Print redacted standby diagnostics and stop container
         if: always()
         run: |

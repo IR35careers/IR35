@@ -103,6 +103,14 @@ jobs:
           exit 1
       - name: Verify authenticated actual ARM standby drain and resume without acceptance
         run: docker exec ir35-arm-standby node --import tsx services/application-worker/verify-maintenance.ts
+      - name: Verify PostgreSQL 17 globals restore ordering natively on ARM
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          fixture_image=$(docker inspect --format '{{.Image}}' "$POSTGRES_CONTAINER")
+          test "$(docker image inspect --format '{{.Architecture}}' "$fixture_image")" = arm64
+          python3 infra/oracle/pg17_role_restore_fixture.py --image "$fixture_image"
       - name: Redacted standby diagnostics and cleanup
         if: always()
         run: |

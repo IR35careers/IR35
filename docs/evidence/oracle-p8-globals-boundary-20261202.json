@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "date": "2026-12-02",
+  "scope": "RESTORE_SOURCE_COMPONENTS_NOT_NATIVE_RESTORE_SIGNOFF",
+  "partitioner": {
+    "sourceSHA256": "8f0532c3c08cf08ea15241ae3f831576f6637326d39976621774d57c5004572e",
+    "testSHA256": "c549f1660621f40bb1cad16b43954d24015e86905c7987124db07fc98c134e4c",
+    "status": "PASS_PARTITION_ONLY",
+    "tests": 26,
+    "seconds": 0.039602,
+    "manifestSHA256": "46f9386d5bce9435be67ab1d70d730f36e437052ae59449c18392ece0bd0a21f",
+    "preservedRunnerOnlyFailureSHA256": "fafc837830733989bc0be4fbad8ba178c2baedadf7e9ec958911b5b12b63c5d8",
+    "originalBytesPreserved": true,
+    "dumpStatementsSkippedOrRewritten": false,
+    "ioOrSqlOrAuthenticationPerformed": false
+  },
+  "referenceRoleSwap": {
+    "engineVersion": "180006",
+    "isPostgres17Proof": false,
+    "status": "PASS_REFERENCE_ONLY",
+    "expiryCases": ["NULL", "TIMESTAMP"],
+    "attributesConfigPasswordCommentAndMembershipExact": true,
+    "pinnedRoleNameCorrect": true,
+    "temporaryRolesAbsent": true,
+    "appRoleNotElevated": true,
+    "manifestSHA256": "62f3f25298909db0909005e5aaaf3a2c3932f9aeeeafb88bd3310e308613e7ad",
+    "preservedFailures": [
+      {"manifestSHA256": "74d72bb1a963a850d1f393a4ff7d4f757eb18f23f07ae7456a331617028a127d", "sqlstate": "42501", "cause": "Membership grantor was not yet the pinned source bootstrap role."},
+      {"manifestSHA256": "badd56dc2380d241a9c567a07e1332db474920c112044c7be9e5ec95f6f6be96", "sqlstate": "42703", "cause": "NEW fixture queried rolconfig from pg_authid rather than pg_roles."}
+    ]
+  },
+  "realPostgres17CiFixture": {
+    "status": "OFFLINE_GUARDS_PASS_HOSTED_NOT_EXECUTED",
+    "lastGuardDate": "2026-12-03",
+    "sourceSHA256": "c586714dc4a5471c09dc2f9764b1be9f49bc813a34e526acc18b0559a36bcb95",
+    "testSHA256": "609337d17f44aa014c5910d730ce6688b6b1a979b82668eeb41db098fdae37fd",
+    "focusedTests": 25,
+    "processSeconds": 2.521,
+    "manifestSHA256": "71a69279eabc7c7636c943f6f168832bd9d36f70f7ef2b55874b8dce20e3e989",
+    "previous23CaseObservationManifests": ["e3f52646a35bc3f73afa13c311ef5166273da6c6ec18cdb02425264de67f6d76", "b4e6560c798168f29591130c5b5b97b03e5167ad81285fabb70e8a157d6b2c51"],
+    "previous22CaseObservationPreserved": true,
+    "network": "none",
+    "publishedPorts": 0,
+    "realCredentials": 0,
+    "sourceDatabaseTouched": false
+  },
+  "remainingNativeRequirements": ["actual pinned image UID and client binding", "complete owned target lifecycle", "private globals role transition coordinator", "database owner ACL and per-database settings", "complete queue database schema and ordered row fingerprints", "full original and restored containment", "authenticated age stream", "73-object physical storage restore"],
+  "primarySources": [
+    "https://raw.githubusercontent.com/postgres/postgres/REL_17_STABLE/src/backend/commands/user.c",
+    "https://raw.githubusercontent.com/postgres/postgres/REL_17_STABLE/src/bin/pg_dump/pg_dumpall.c",
+    "https://www.postgresql.org/docs/17/sql-alterrole.html",
+    "https://www.postgresql.org/docs/17/catalog-pg-authid.html",
+    "https://www.postgresql.org/docs/17/view-pg-roles.html"
+  ],
+  "productionDataDnsProviderIamOrSecretValueChanges": false,
+  "nativeOracleRequests": 0,
+  "phaseComplete": false
+}

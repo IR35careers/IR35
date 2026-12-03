@@ -45,3 +45,8 @@ docs/evidence/oracle-p8-source-checkpoint-20261202.json -text
 infra/oracle/backup_snapshots.py text eol=lf
 infra/oracle/tests/test_backup_snapshots.py text eol=lf
 docs/evidence/oracle-p8-backup-snapshots-20261202.json -text
+infra/oracle/globals_boundary.py text eol=lf
+infra/oracle/tests/test_globals_boundary.py text eol=lf
+infra/oracle/pg17_role_restore_fixture.py text eol=lf
+infra/oracle/tests/test_pg17_role_restore_fixture.py text eol=lf
+docs/evidence/oracle-p8-globals-boundary-20261202.json -text
