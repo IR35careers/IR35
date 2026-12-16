@@ -31,6 +31,8 @@ SNAPSHOT = r'[0-9A-F]{8}-[0-9A-F]{8}-[1-9][0-9]*'
 HASH = r'[0-9a-f]{64}'
 KINDS = frozenset(('r', 'p', 'm', 'v', 'c', 'i', 'I', 'S'))
 DATA_KINDS = frozenset(('r', 'p', 'm'))
+CATALOG_KINDS = ('policies', 'triggers', 'routines', 'defaultPrivileges', 'eventTriggers',
+                 'types', 'extensions', 'casts', 'collations')
 NON_SYSTEM = ("n.nspname NOT IN ('pg_catalog','information_schema','pg_toast') "
               "AND n.nspname !~ '^pg_(toast_)?temp_[0-9]+$'")
 
@@ -46,6 +48,8 @@ class Endpoint:
     part: str
     snapshot: str
     token: str | None = None
+    pg_bindir: str | None = None
+    admin_role: str | None = None
 
     def __post_init__(self):
         if (type(self.side) is not str or self.side not in ('source', 'target')
@@ -53,13 +57,18 @@ class Endpoint:
                 or type(self.snapshot) is not str or not re.fullmatch(SNAPSHOT, self.snapshot)):
             raise FidelityError('FixedEndpointAndLiveExportedSnapshotRequired')
         if self.side == 'source':
-            if self.token is not None:
+            if self.token is not None or self.pg_bindir is not None or self.admin_role is not None:
                 raise FidelityError('NoSourceTargetTokenAllowed')
         else:
             try:
                 target_names(self.token)
             except Exception:
                 raise FidelityError('ExactOwnedTargetTokenRequired') from None
+            if (type(self.pg_bindir) is not str
+                    or not re.fullmatch('/[A-Za-z0-9_./+-]{1,240}', self.pg_bindir)
+                    or any(p in ('', '.', '..') for p in self.pg_bindir.split('/')[1:])
+                    or not _name(self.admin_role)):
+                raise FidelityError('CapturedTargetPostgresBindirAndAdminRoleRequired')
 
     @property
     def database(self):
@@ -72,18 +81,21 @@ class Endpoint:
     def command(self):
         if self.side == 'source':
             return snapshot_command(self.part)
+        # Same private Unix socket / captured binary and restored admin as
+        # restore_target. That fresh container has NO env-exec/env-file mount.
         return ('/usr/bin/docker', 'exec', '-i', target_names(self.token)['container'],
-                '/run/ir35/env-exec', '/opt/ir35/.env.p8-restore', 'psql', '-XqAt',
-                '--no-password', '-U', 'supabase_admin', '--dbname=' + self.database,
-                '-v', 'ON_ERROR_STOP=1', '-P', 'pager=off')
+                self.pg_bindir + '/psql', '-XqAt', '--no-password', '-h', '/tmp',
+                '-U', self.admin_role, '--dbname=' + self.database,
+                '-v', 'ON_ERROR_STOP=1', '-P', 'pager=off', '-f', '-')
 
 
 class SnapshotQueryTransport(ABC):
     """Integration contract; implementations must not accept arbitrary endpoints.
 
     ``check`` MUST validate a still-live authenticated snapshot holder AND the
-    exact command/container custody against the coordinator's native source or
-    owned-target capability, before and after every request. No boolean/status
+    exact command/container custody AND captured pgBindir/admin role against
+    the coordinator's authenticated source metadata or native owned-target
+    capability, before and after every request. No boolean/status
     assertion is accepted here as native evidence. Query must execute the exact
     supplied fixed command and SQL, with bounded RAM-only stdout and redacted
     stderr, no shell/inherited credentials/connection URI. Fingerprint must use
@@ -106,6 +118,175 @@ class SnapshotQueryTransport(ABC):
 
 def _sha(expression):
     return "encode(sha256(convert_to((" + expression + ")::text,'UTF8')),'hex')"
+
+
+def _acl(expression):
+    """Exact NULL state + sorted grants; never hash ACL array insertion order.
+
+    NULL and explicit empty/default ACLs remain distinct. Role OIDs become role
+    names, PUBLIC remains NULL, and grantor/grantee/type/grant option all remain.
+    """
+    return ("jsonb_build_object('isNull'," + expression + " IS NULL,'entries',"
+        "(SELECT coalesce(jsonb_agg(jsonb_build_object('grantor',pg_get_userbyid(ax.grantor),"
+        "'grantee',CASE WHEN ax.grantee=0 THEN NULL ELSE pg_get_userbyid(ax.grantee) END,"
+        "'privilege',ax.privilege_type,'grantable',ax.is_grantable) "
+        "ORDER BY pg_get_userbyid(ax.grantor) COLLATE \"C\","
+        "CASE WHEN ax.grantee=0 THEN '' ELSE pg_get_userbyid(ax.grantee) END COLLATE \"C\","
+        "ax.privilege_type COLLATE \"C\",ax.is_grantable),'[]'::jsonb) "
+        "FROM aclexplode(" + expression + ") ax))")
+
+
+def _catalog_projection(query):
+    """Hash complete stable named SQL projections before any native output."""
+    rows = "coalesce(jsonb_agg(q.entry ORDER BY q.entry::text COLLATE \"C\"),'[]'::jsonb)"
+    return ("(SELECT jsonb_build_object('count',count(*),'sha256'," + _sha(rows) +
+            ") FROM (" + query + ") q)")
+
+
+def _trigger_identity(alias):
+    """Logical identity for generated FK triggers, not numeric RI names/OIDs.
+
+    Every internal trigger must resolve to an owning relation constraint or the
+    refusal count fails the manifest. Constraint definitions/relationships are
+    independently hashed with their relation. User trigger names stay exact.
+    """
+    return ("jsonb_build_object('userName',CASE WHEN NOT " + alias + ".tgisinternal THEN " + alias + ".tgname END,"
+        "'constraint',(SELECT jsonb_build_array(cn.nspname,cc.relname,con.conname) "
+        "FROM pg_constraint con JOIN pg_class cc ON cc.oid=con.conrelid "
+        "JOIN pg_namespace cn ON cn.oid=cc.relnamespace WHERE con.oid=" + alias + ".tgconstraint),"
+        "'type'," + alias + ".tgtype,'function'," + alias + ".tgfoid::regprocedure::text)")
+
+
+def _regprocedure(expression):
+    return 'CASE WHEN ' + expression + '<>0 THEN ' + expression + '::regprocedure::text END'
+
+
+def _type_catalog_queries():
+    """PG17 logical names, never restore-dependent OIDs/physical enum numbers.
+
+    Foundation: supabase/verification/oracle_schema_catalog.sql. Strengthened
+    with all ordinary type kinds, type ACLs, domain constraints and range links.
+    Generated array/composite names are inventoried, not silently discarded.
+    All casts/collations are compared so a user-created cast between builtin
+    types (or user-created pg_catalog collation) cannot escape a namespace filter.
+    """
+    functions = ','.join("'" + field + "'," + _regprocedure('t.' + field) for field in
+        ('typinput', 'typoutput', 'typreceive', 'typsend', 'typmodin', 'typmodout', 'typanalyze', 'typsubscript'))
+    types = ("SELECT jsonb_build_object('schema',n.nspname,'name',t.typname,'kind',t.typtype,"
+        "'owner',pg_get_userbyid(t.typowner),'acl'," + _acl('t.typacl') + ","
+        "'length',t.typlen,'byValue',t.typbyval,'category',t.typcategory,'preferred',t.typispreferred,"
+        "'defined',t.typisdefined,'delimiter',t.typdelim,'alignment',t.typalign,'storage',t.typstorage,"
+        "'notNull',t.typnotnull,'dimensions',t.typndims,'typeModifier',t.typtypmod,"
+        "'base',CASE WHEN t.typbasetype<>0 THEN format_type(t.typbasetype,t.typtypmod) END,"
+        "'element',CASE WHEN t.typelem<>0 THEN format_type(t.typelem,NULL) END,"
+        "'array',CASE WHEN t.typarray<>0 THEN format_type(t.typarray,NULL) END,"
+        "'collation',CASE WHEN t.typcollation<>0 THEN t.typcollation::regcollation::text END,"
+        "'default',t.typdefault,'defaultExpression',pg_get_expr(t.typdefaultbin,0)," + functions + ","
+        "'relation',CASE WHEN t.typrelid<>0 THEN t.typrelid::regclass::text END,"
+        "'attributes',(SELECT coalesce(jsonb_agg(jsonb_build_object('name',a.attname,"
+        "'type',format_type(a.atttypid,a.atttypmod),'notNull',a.attnotnull,"
+        "'collation',CASE WHEN a.attcollation<>0 THEN a.attcollation::regcollation::text END) "
+        "ORDER BY a.attnum),'[]'::jsonb) FROM pg_attribute a "
+        "WHERE a.attrelid=t.typrelid AND a.attnum>0 AND NOT a.attisdropped),"
+        "'labels',(SELECT coalesce(jsonb_agg(e.enumlabel ORDER BY e.enumsortorder),'[]'::jsonb) "
+        "FROM pg_enum e WHERE e.enumtypid=t.oid),"
+        "'domainConstraints',(SELECT coalesce(jsonb_agg(jsonb_build_object('name',con.conname,"
+        "'kind',con.contype,'definition',pg_get_constraintdef(con.oid,false),'validated',con.convalidated,"
+        "'deferrable',con.condeferrable,'deferred',con.condeferred,'noInherit',con.connoinherit) "
+        "ORDER BY con.conname COLLATE \"C\"),'[]'::jsonb) FROM pg_constraint con WHERE con.contypid=t.oid),"
+        "'range',(SELECT jsonb_build_object('range',format_type(r.rngtypid,NULL),"
+        "'multirange',format_type(r.rngmultitypid,NULL),'subtype',format_type(r.rngsubtype,NULL),"
+        "'collation',CASE WHEN r.rngcollation<>0 THEN r.rngcollation::regcollation::text END,"
+        "'operatorClass',jsonb_build_array(onsp.nspname,opc.opcname),"
+        "'canonical'," + _regprocedure('r.rngcanonical') + ",'difference'," + _regprocedure('r.rngsubdiff') +
+        ") FROM pg_range r JOIN pg_opclass opc ON opc.oid=r.rngsubopc "
+        "JOIN pg_namespace onsp ON onsp.oid=opc.opcnamespace WHERE r.rngtypid=t.oid OR r.rngmultitypid=t.oid)) AS entry "
+        "FROM pg_type t JOIN pg_namespace n ON n.oid=t.typnamespace "
+        "WHERE t.typisdefined AND t.typtype IN ('b','c','d','e','r','m') AND " + NON_SYSTEM)
+    extensions = ("SELECT jsonb_build_object('name',e.extname,'version',e.extversion,"
+        "'schema',n.nspname,'owner',pg_get_userbyid(e.extowner),'relocatable',e.extrelocatable,"
+        "'configIsNull',e.extconfig IS NULL,'config',(SELECT coalesce(jsonb_agg(c.relid::regclass::text "
+        "ORDER BY c.ord),'[]'::jsonb) FROM unnest(e.extconfig) WITH ORDINALITY c(relid,ord)),"
+        "'conditions',e.extcondition,'members',(SELECT coalesce(jsonb_agg(jsonb_build_object("
+        "'type',i.type,'schema',i.schema,'name',i.name,'identity',i.identity) "
+        "ORDER BY i.type COLLATE \"C\",i.identity COLLATE \"C\"),'[]'::jsonb) "
+        "FROM pg_depend dep CROSS JOIN LATERAL pg_identify_object(dep.classid,dep.objid,dep.objsubid) i "
+        "WHERE dep.refclassid='pg_extension'::regclass AND dep.refobjid=e.oid AND dep.deptype='e')) AS entry "
+        "FROM pg_extension e JOIN pg_namespace n ON n.oid=e.extnamespace")
+    casts = ("SELECT jsonb_build_object('source',format_type(c.castsource,NULL),"
+        "'target',format_type(c.casttarget,NULL),'function'," + _regprocedure('c.castfunc') + ","
+        "'context',c.castcontext,'method',c.castmethod) AS entry FROM pg_cast c")
+    collations = ("SELECT jsonb_build_object('schema',n.nspname,'name',c.collname,'encoding',c.collencoding,"
+        "'owner',pg_get_userbyid(c.collowner),'provider',c.collprovider,'deterministic',c.collisdeterministic,"
+        "'collate',c.collcollate,'ctype',c.collctype,'locale',c.colllocale,'icuRules',c.collicurules,"
+        "'version',c.collversion) AS entry FROM pg_collation c JOIN pg_namespace n ON n.oid=c.collnamespace")
+    return types, extensions, casts, collations
+
+
+def _queue_catalog_sql():
+    """Queue DB is NOT covered by the application's 62-table catalog gate.
+
+    Ordinary/procedure/window routines have a reviewed PG17 deparser. Aggregate
+    routines, internal triggers without an owning relation constraint, and
+    non-null internal trigger WHEN clauses require another exact adapter:
+    nonzero refusal counts prevent accepting omission. External trigger WHEN
+    clauses are covered by pg_get_triggerdef's OLD/NEW-aware deparser, never a
+    standalone pg_get_expr(tgqual,tgrelid) with the wrong relation context.
+    No queue policy, trigger, routine, default privilege or event trigger is left to
+    an application-only verifier. Expressions/bodies/config remain server-side.
+    """
+    policies = ("SELECT jsonb_build_object('schema',n.nspname,'relation',c.relname,'name',p.polname,"
+        "'command',p.polcmd,'permissive',p.polpermissive,'rolesIsNull',p.polroles IS NULL,"
+        "'roles',(SELECT coalesce(jsonb_agg(CASE WHEN roleid=0 THEN NULL ELSE pg_get_userbyid(roleid) END "
+        "ORDER BY ord),'[]'::jsonb) FROM unnest(p.polroles) WITH ORDINALITY r(roleid,ord)),"
+        "'using',pg_get_expr(p.polqual,p.polrelid),'check',pg_get_expr(p.polwithcheck,p.polrelid)) AS entry "
+        "FROM pg_policy p JOIN pg_class c ON c.oid=p.polrelid JOIN pg_namespace n ON n.oid=c.relnamespace "
+        "WHERE " + NON_SYSTEM)
+    triggers = ("SELECT jsonb_build_object('schema',n.nspname,'relation',c.relname,'identity'," + _trigger_identity('t') + ","
+        "'definition',CASE WHEN NOT t.tgisinternal THEN pg_get_triggerdef(t.oid,false) END,"
+        "'enabled',t.tgenabled,'internal',t.tgisinternal,'deferrable',t.tgdeferrable,'initiallyDeferred',t.tginitdeferred,"
+        "'constraintRelation',CASE WHEN t.tgconstrrelid<>0 THEN t.tgconstrrelid::regclass::text END,"
+        "'constraintIndex',CASE WHEN t.tgconstrindid<>0 THEN t.tgconstrindid::regclass::text END,"
+        "'parent',(SELECT jsonb_build_object('schema',pn.nspname,'relation',pc.relname,'identity'," + _trigger_identity('pt') + ") "
+        "FROM pg_trigger pt JOIN pg_class pc ON pc.oid=pt.tgrelid JOIN pg_namespace pn ON pn.oid=pc.relnamespace "
+        "WHERE pt.oid=t.tgparentid),'argumentCount',t.tgnargs,'arguments',encode(t.tgargs,'hex'),"
+        "'columns',(SELECT coalesce(jsonb_agg(a.attname ORDER BY k.ord),'[]'::jsonb) "
+        "FROM unnest(t.tgattr) WITH ORDINALITY k(num,ord) JOIN pg_attribute a ON a.attrelid=t.tgrelid AND a.attnum=k.num),"
+        "'oldTable',t.tgoldtable,'newTable',t.tgnewtable) AS entry "
+        "FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid JOIN pg_namespace n ON n.oid=c.relnamespace "
+        "WHERE " + NON_SYSTEM)
+    routines = ("SELECT jsonb_build_object('schema',n.nspname,'name',p.proname,"
+        "'identityArguments',pg_get_function_identity_arguments(p.oid),'kind',p.prokind,"
+        "'owner',pg_get_userbyid(p.proowner),'definition',pg_get_functiondef(p.oid),"
+        "'config',p.proconfig,'acl'," + _acl('p.proacl') + ") AS entry "
+        "FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace "
+        "WHERE p.prokind IN ('f','p','w') AND " + NON_SYSTEM)
+    defaults = ("SELECT jsonb_build_object('schema',n.nspname,'owner',pg_get_userbyid(d.defaclrole),"
+        "'type',d.defaclobjtype,'acl'," + _acl('d.defaclacl') + ") AS entry "
+        "FROM pg_default_acl d LEFT JOIN pg_namespace n ON n.oid=d.defaclnamespace")
+    events = ("SELECT jsonb_build_object('name',e.evtname,'owner',pg_get_userbyid(e.evtowner),"
+        "'event',e.evtevent,'enabled',e.evtenabled,'function',e.evtfoid::regprocedure::text,"
+        "'tags',e.evttags) AS entry FROM pg_event_trigger e")
+    return ("jsonb_build_object(" + ','.join("'" + kind + "'," + _catalog_projection(query)
+        for kind, query in zip(CATALOG_KINDS, (policies, triggers, routines, defaults, events) + _type_catalog_queries())) +
+        ",'refusals',jsonb_build_object('aggregateOrUnknownRoutines',"
+        "(SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace "
+        "WHERE (p.prokind IS NULL OR p.prokind NOT IN ('f','p','w')) AND " + NON_SYSTEM + "),'unsupportedInternalTriggers',"
+        "(SELECT count(*) FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid "
+        "JOIN pg_namespace n ON n.oid=c.relnamespace WHERE t.tgisinternal AND " + NON_SYSTEM +
+        " AND (t.tgqual IS NOT NULL OR NOT EXISTS (SELECT 1 FROM pg_constraint con JOIN pg_class cc ON cc.oid=con.conrelid "
+        "WHERE con.oid=t.tgconstraint) OR EXISTS (SELECT 1 FROM pg_trigger pt WHERE pt.oid=t.tgparentid "
+        "AND pt.tgisinternal AND NOT EXISTS (SELECT 1 FROM pg_constraint con JOIN pg_class cc ON cc.oid=con.conrelid "
+        "WHERE con.oid=pt.tgconstraint)))),'unsupportedTypes',"
+        "(SELECT count(*) FROM pg_type t JOIN pg_namespace n ON n.oid=t.typnamespace "
+        "WHERE " + NON_SYSTEM + " AND (NOT t.typisdefined OR t.typtype NOT IN ('b','c','d','e','r','m') "
+        "OR (t.typtype='c' AND NOT EXISTS (SELECT 1 FROM pg_class c WHERE c.oid=t.typrelid)) "
+        "OR (t.typtype='d' AND t.typbasetype=0) "
+        "OR (t.typtype IN ('r','m') AND NOT EXISTS (SELECT 1 FROM pg_range r "
+        "WHERE r.rngtypid=t.oid OR r.rngmultitypid=t.oid)) "
+        "OR EXISTS (SELECT 1 FROM pg_range r JOIN pg_opclass opc ON opc.oid=r.rngsubopc "
+        "JOIN pg_namespace onsp ON onsp.oid=opc.opcnamespace "
+        "WHERE (r.rngtypid=t.oid OR r.rngmultitypid=t.oid) AND onsp.nspname<>'pg_catalog')))))")
 
 
 def _transaction(endpoint, body):
@@ -135,17 +316,23 @@ def inventory_sql(endpoint):
         "'locale',d.datlocale,'icuRules',d.daticurules,'collationVersion',d.datcollversion)")
     column_metadata = ("jsonb_build_object('name',a.attname,'type',format_type(a.atttypid,a.atttypmod),"
         "'notNull',a.attnotnull,'identity',a.attidentity,'generated',a.attgenerated,"
+        "'acl'," + _acl('a.attacl') + ","
         "'collation',CASE WHEN co.oid IS NULL THEN NULL ELSE "
         "jsonb_build_array(cn.nspname,co.collname) END,"
         "'default',pg_get_expr(ad.adbin,ad.adrelid))")
     relation_metadata = ("jsonb_build_object('owner',pg_get_userbyid(c.relowner),"
-        "'persistence',c.relpersistence,'acl',c.relacl::text,'options',c.reloptions,"
+        "'persistence',c.relpersistence,'acl'," + _acl('c.relacl') + ",'options',c.reloptions,"
         "'rowSecurity',c.relrowsecurity,'forceRowSecurity',c.relforcerowsecurity,"
         "'replicaIdentity',c.relreplident,'isPartition',c.relispartition,"
         "'partitionBound',pg_get_expr(c.relpartbound,c.oid),"
         "'partitionKey',CASE WHEN c.relkind='p' THEN pg_get_partkeydef(c.oid) END,"
         "'view',CASE WHEN c.relkind IN ('v','m') THEN pg_get_viewdef(c.oid,false) END,"
         "'index',CASE WHEN c.relkind IN ('i','I') THEN pg_get_indexdef(c.oid) END,"
+        "'indexState',(SELECT jsonb_build_object('replicaIdentity',i.indisreplident,"
+        "'valid',i.indisvalid,'ready',i.indisready,'live',i.indislive,'checkXmin',i.indcheckxmin,"
+        "'primary',i.indisprimary,'unique',i.indisunique,'exclusion',i.indisexclusion,"
+        "'immediate',i.indimmediate,'clustered',i.indisclustered,'nullsNotDistinct',i.indnullsnotdistinct,"
+        "'attributes',i.indnatts,'keyAttributes',i.indnkeyatts) FROM pg_index i WHERE i.indexrelid=c.oid),"
         "'constraints',(SELECT coalesce(jsonb_agg(jsonb_build_array(con.conname,con.contype,"
         "con.condeferrable,con.condeferred,con.convalidated,pg_get_constraintdef(con.oid,false)) "
         "ORDER BY con.conname COLLATE \"C\"),'[]'::jsonb) FROM pg_constraint con WHERE con.conrelid=c.oid),"
@@ -185,8 +372,9 @@ def inventory_sql(endpoint):
         "FROM unnest(s.setconfig) WITH ORDINALITY u(value,ord))) "
         "ORDER BY s.setdatabase<>0,CASE WHEN s.setrole=0 THEN '' ELSE pg_get_userbyid(s.setrole) END COLLATE \"C\"),"
         "'[]'::jsonb) FROM pg_db_role_setting s CROSS JOIN db d WHERE s.setdatabase IN (0,d.oid)),"
+        "'queueCatalog'," + (_queue_catalog_sql() if endpoint.part == 'queue' else 'NULL') + ","
         "'schemas',(SELECT coalesce(jsonb_agg(jsonb_build_object('schema',n.nspname,"
-        "'metadataSHA256'," + _sha("jsonb_build_object('owner',pg_get_userbyid(n.nspowner),'acl',n.nspacl::text)") + ") "
+        "'metadataSHA256'," + _sha("jsonb_build_object('owner',pg_get_userbyid(n.nspowner),'acl'," + _acl('n.nspacl') + ")") + ") "
         "ORDER BY n.nspname COLLATE \"C\"),'[]'::jsonb) FROM pg_namespace n WHERE " + relation_filter + "),"
         "'relations',(SELECT coalesce(jsonb_agg(jsonb_build_object('schema',c.nspname,'name',c.relname,"
         "'kind',c.relkind,'metadataSHA256'," + _sha(relation_metadata) + ","
@@ -237,7 +425,7 @@ def _named_rows(rows, fields):
 
 
 def _validate(value, endpoint, *, complete):
-    fields = 'protocol part witness database settings schemas relations sequenceDefinitions'
+    fields = 'protocol part witness database settings schemas relations sequenceDefinitions queueCatalog'
     if complete:
         fields += ' data sequenceStates'
     if not _keys(value, fields) or value['protocol'] != PROTOCOL or value['part'] != endpoint.part:
@@ -285,6 +473,23 @@ def _validate(value, endpoint, *, complete):
             raise FidelityError('UniqueSettingNamesRequired')
     if setting_keys != sorted(set(setting_keys)):
         raise FidelityError('UniqueOrderedDatabaseRoleSettingsRequired')
+    catalog = value['queueCatalog']
+    if endpoint.part == 'database':
+        if catalog is not None:
+            raise FidelityError('QueueCatalogMustComeFromQueueDatabase')
+    else:
+        if (not _keys(catalog, ' '.join(CATALOG_KINDS) + ' refusals')
+                or not _keys(catalog['refusals'], 'aggregateOrUnknownRoutines unsupportedInternalTriggers unsupportedTypes')
+                or any(type(count) is not int or count < 0 for count in catalog['refusals'].values())):
+            raise FidelityError('CompleteQueueCatalogProjectionAndRefusalCountsRequired')
+        if any(catalog['refusals'].values()):
+            raise FidelityError('QueueUnsupportedRoutineTriggerOrTypeRequiresExactAdapter')
+        for kind in CATALOG_KINDS:
+            if (not _keys(catalog[kind], 'count sha256') or type(catalog[kind]['count']) is not int
+                    or catalog[kind]['count'] < 0 or not _hash(catalog[kind]['sha256'])
+                    or (catalog[kind]['count'] == 0) !=
+                       (catalog[kind]['sha256'] == hashlib.sha256(b'[]').hexdigest())):
+                raise FidelityError('EveryQueueCatalogCountAndHashRequired')
     schemas = value['schemas']
     if (type(schemas) is not list or any(not _keys(r, 'schema metadataSHA256')
             or not _name(r['schema']) or not _hash(r['metadataSHA256']) for r in schemas)
@@ -413,6 +618,7 @@ def compare(source, target, *, source_endpoints, target_endpoints):
         if len({values[p]['witness']['clusterSystemIdentifier'] for p in DATABASES}) != 1:
             raise FidelityError('OneClusterPerSideRequired')
     if (len({e.token for e in target_endpoints.values()}) != 1
+            or len({(e.pg_bindir, e.admin_role) for e in target_endpoints.values()}) != 1
             or source['database']['witness']['clusterSystemIdentifier'] == target['database']['witness']['clusterSystemIdentifier']):
         raise FidelityError('IndependentSingleOwnedTargetClusterRequired')
     reports = {}
@@ -431,6 +637,8 @@ def compare(source, target, *, source_endpoints, target_endpoints):
             'dataRelations': len(expected['data']), 'sequences': len(expected['sequenceStates']),
             'databaseAclEntries': len(expected['database']['acl']), 'settingScopes': len(expected['settings']),
             'settings': sum(len(row['values']) for row in expected['settings']),
+            'queueCatalogObjects': (sum(expected['queueCatalog'][kind]['count'] for kind in CATALOG_KINDS)
+                                    if expected['queueCatalog'] is not None else 0),
             'sha256': hashlib.sha256(encoded).hexdigest()}
     return {'status': 'SUPPLEMENTAL_MATCH', 'databases': reports,
             'nativeOwnershipProven': False, 'writerFreezeProven': False,
