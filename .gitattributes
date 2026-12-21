@@ -50,3 +50,11 @@ infra/oracle/tests/test_globals_boundary.py text eol=lf
 infra/oracle/pg17_role_restore_fixture.py text eol=lf
 infra/oracle/tests/test_pg17_role_restore_fixture.py text eol=lf
 docs/evidence/oracle-p8-globals-boundary-20261202.json -text
+infra/oracle/restore_target.py text eol=lf
+infra/oracle/tests/test_restore_target.py text eol=lf
+infra/oracle/storage_reverse_contract_build.py text eol=lf
+infra/oracle/tests/test_storage_reverse_contract_build.py text eol=lf
+infra/oracle/backup_fidelity.py text eol=lf
+infra/oracle/tests/test_backup_fidelity.py text eol=lf
+docs/evidence/p8-pg17-ci-20261203-01/** -text
+docs/evidence/p8-new-components-20261216-01/** -text

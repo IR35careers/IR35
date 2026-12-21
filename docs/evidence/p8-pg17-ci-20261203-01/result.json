@@ -1,0 +1,31 @@
+{
+  "actualPostgresVersions": [
+    "pg_dumpall (PostgreSQL) 17.12"
+  ],
+  "allFirstAttempts": true,
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "expiryCasesPerArchitecture": 2,
+  "externalStatuses": [
+    {
+      "__typename": "StatusContext",
+      "context": "Vercel",
+      "startedAt": "2026-12-03T13:44:09Z",
+      "state": "FAILURE",
+      "targetUrl": "https://vercel.com/knowledge/why-is-my-account-deployment-blocked"
+    }
+  ],
+  "githubSuccesses": 11,
+  "head": "5738e6af6fa47fe21c2cc03de20937f838bdc429",
+  "membershipEdgesPerCase": 4,
+  "observedAt": "2026-12-03T13:56:17.946968+00:00",
+  "oracleNativeRestoreProven": false,
+  "ownedContainersRemaining": 0,
+  "phaseComplete": false,
+  "pr": "https://github.com/IR35careers/IR35/pull/62",
+  "productionChanges": 0,
+  "rolesPerCase": 19,
+  "status": "PASS_EXACT_HEAD_CI_AND_ROLE_FIXTURE_ONLY"
+}

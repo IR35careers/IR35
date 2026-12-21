@@ -47,7 +47,7 @@ describe("patched minimatch with the actual Vercel Queue SDK", () => {
     const fromQueue = createRequire(require.resolve("@vercel/queue"));
     const metadata = JSON.parse(readFileSync(fromQueue.resolve("minimatch/package.json"), "utf8")) as { version: string };
     const [major, minor, patch] = metadata.version.split(".").map(Number);
-    expect(major > 11 || (major === 11 && (minor > 0 || patch >= 1))).toBe(true);
+    expect(major > 11 || (major === 11 && (minor > 0 || patch >= 10))).toBe(true);
     const minimatch = fromQueue("minimatch") as { minimatch: (value: string, pattern: string) => boolean };
     expect(minimatch.minimatch("src/app/api/queues/applications/route.ts", "src/app/api/queues/**/route.ts")).toBe(true);
     expect(minimatch.minimatch("src/app/api/health/route.ts", "src/app/api/queues/**/route.ts")).toBe(false);

@@ -1,0 +1,94 @@
+{
+  "amd64": {
+    "jobId": 144297062489,
+    "publicLogBytes": 77307,
+    "publicLogSHA256": "51154a18eb847fe737f91f5d91582bf374c7382789d141b055dd2902b40ea979",
+    "result": {
+      "cases": [
+        {
+          "actualServerMajor": 17,
+          "dumpToolVersion": "pg_dumpall (PostgreSQL) 17.12",
+          "expiry": "null",
+          "fullDataOrSecurityLabelOrOracleProof": false,
+          "globalsBytes": 1275,
+          "globalsSHA256": "c8c5906e29801219f21fe56ec060e0325f39ef5a7fea550e97e6fd962715f752",
+          "membershipEdgesCompared": 4,
+          "originalBytesExecutedOnce": true,
+          "passwordValuesPrinted": false,
+          "pinnedRoleMatches": true,
+          "rolesCompared": 19,
+          "status": "PASS",
+          "temporaryRolesAbsent": true
+        },
+        {
+          "actualServerMajor": 17,
+          "dumpToolVersion": "pg_dumpall (PostgreSQL) 17.12",
+          "expiry": "timestamp",
+          "fullDataOrSecurityLabelOrOracleProof": false,
+          "globalsBytes": 1312,
+          "globalsSHA256": "d4bd5f28b73c26a52b7a86f048b129fc793806178a7880dde9a09b17d4432bf9",
+          "membershipEdgesCompared": 4,
+          "originalBytesExecutedOnce": true,
+          "passwordValuesPrinted": false,
+          "pinnedRoleMatches": true,
+          "rolesCompared": 19,
+          "status": "PASS",
+          "temporaryRolesAbsent": true
+        }
+      ],
+      "cleanupErrors": [],
+      "containersRemaining": 0,
+      "fullRestoreProven": false,
+      "pendingCreationsRemaining": 0,
+      "productionRequests": 0,
+      "realCredentials": 0,
+      "status": "PASS_ROLE_FIXTURE_ONLY"
+    }
+  },
+  "arm64": {
+    "jobId": 144297059107,
+    "publicLogBytes": 104730,
+    "publicLogSHA256": "1b79b8173e7f0d6fabe44ee2b766f9eb862f8ed9a20a94c25cb7d3cdc73ecfa7",
+    "result": {
+      "cases": [
+        {
+          "actualServerMajor": 17,
+          "dumpToolVersion": "pg_dumpall (PostgreSQL) 17.12",
+          "expiry": "null",
+          "fullDataOrSecurityLabelOrOracleProof": false,
+          "globalsBytes": 1275,
+          "globalsSHA256": "80fd0e336fdb9462c258a7aae73c5e8cc389c4a26afd75f6dae03f7d0cf3f7b8",
+          "membershipEdgesCompared": 4,
+          "originalBytesExecutedOnce": true,
+          "passwordValuesPrinted": false,
+          "pinnedRoleMatches": true,
+          "rolesCompared": 19,
+          "status": "PASS",
+          "temporaryRolesAbsent": true
+        },
+        {
+          "actualServerMajor": 17,
+          "dumpToolVersion": "pg_dumpall (PostgreSQL) 17.12",
+          "expiry": "timestamp",
+          "fullDataOrSecurityLabelOrOracleProof": false,
+          "globalsBytes": 1312,
+          "globalsSHA256": "5c7dd7c92196133c544a387279c944486d30831083a9d5c4f59f531b87ca6f92",
+          "membershipEdgesCompared": 4,
+          "originalBytesExecutedOnce": true,
+          "passwordValuesPrinted": false,
+          "pinnedRoleMatches": true,
+          "rolesCompared": 19,
+          "status": "PASS",
+          "temporaryRolesAbsent": true
+        }
+      ],
+      "cleanupErrors": [],
+      "containersRemaining": 0,
+      "fullRestoreProven": false,
+      "pendingCreationsRemaining": 0,
+      "productionRequests": 0,
+      "realCredentials": 0,
+      "status": "PASS_ROLE_FIXTURE_ONLY"
+    }
+  }
+}

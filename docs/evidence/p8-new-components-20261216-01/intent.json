@@ -1,0 +1,14 @@
+{
+  "freshHome": true,
+  "realDockerOrNetworkAllowed": false,
+  "sourceBefore": {
+    "infra/oracle/backup_fidelity.py": "056002734f3f8d4a0ad92d011dbf6eff5cd7d87163e008512b9c682c7f876168",
+    "infra/oracle/restore_target.py": "07344de155791a0acdae1cd3bcc3ed855f255d8e98ae3e336fe87cd8b78f850e",
+    "infra/oracle/storage_reverse_contract_build.py": "d4b10df44ddace3ace2f5d9329fb61bad12ff83fd9b186bbf5fe7549cebe9e6d",
+    "infra/oracle/tests/test_backup_fidelity.py": "742722b07c91fe185aa7e97e228b324e96d7516dbb451d0dec9a8ca3e3e36dda",
+    "infra/oracle/tests/test_restore_target.py": "5915a57f7af52d443c5497697c0816fe69c55752a6c726adee47e929ac14a003",
+    "infra/oracle/tests/test_storage_reverse_contract_build.py": "28672da7acbf52c33647f2f693a25fdb90faeffb6ff9f996ccd8b405a3fdcb13"
+  },
+  "tests": "three-new-components",
+  "timeoutAssertionsChanged": false
+}

@@ -1,0 +1,30 @@
+{
+  "artifacts": [
+    {
+      "bytes": 325,
+      "name": "intent.json",
+      "sha256": "381035f5a78fc70c78133bbeb35d71f1d5b8c661216f4bb6ed34000a0c5a61c3"
+    },
+    {
+      "bytes": 4729,
+      "name": "pr-checks.json",
+      "sha256": "316255cce670abc069b62745518a03a426dd7254c3472bd93cd856e7f1fc81e4"
+    },
+    {
+      "bytes": 1182,
+      "name": "workflow-runs.json",
+      "sha256": "c0e939ef4afe173e1bd6c49d054a967cce1eb8beb14e771995bfdbf92eabff06"
+    },
+    {
+      "bytes": 3268,
+      "name": "pg17-role-fixtures.json",
+      "sha256": "50e1789c5c605b6845f8ddc6b130208b696cffd8fbaac4e2119a81557547efc0"
+    },
+    {
+      "bytes": 867,
+      "name": "result.json",
+      "sha256": "a83fda2c0b087d4af704ec6d1180a275e85eaf4ef1ad8d0ae30f117dba7d1735"
+    }
+  ],
+  "version": 1
+}

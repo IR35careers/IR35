@@ -1,5 +1,12 @@
 # IR35Careers engineering instructions
 
+## 16 December backup/restore source integration — native signoff still required
+
+- Exact3December head5738e6af has11/11 actual GitHub successes including realPG17.12 x86/ARM role-bootstrap fixtures; the result is historical proof for that commit, not the newer candidate. Preserve its sealed evidence and all earlier failures. YES CUTOVER remains received, not a repeated owner question.
+- New owned-target bootstrap, supplemental queue/database catalog and CI-only patched-MinIO build operator are integrated as source components. The combined71-case empty-HOME run passed with no network/native/private-state calls and exact source hashes. Unsupported metadata refuses before unsafe use. A component match/build/version result is NEVER a full native backup, restore, managed-Storage rollback, wholeP8 or live-site PASS. Finish concrete snapshot/transport/restore/cleanup/nightly/monitoring adapters before consuming fixed native image/QA families.
+- Fresh15December audits found new cross-spawn/minimatch advisories; compatible7.1.1/11.0.10 leaves and the existing Queue override pin were advanced with stronger version expectations, not weakened behavioral assertions. On16December a newly published semver advisory also blocks old6.3.1/7.8.5 leaves; compatible6.3.2/7.8.6 repairs and actual combined checks are in progress. Preserve each actual failed audit and prior scoped PASS. No exception, security evaluator/workflow bypass, parent major or unrelated dependency change is approved by this checkpoint.
+- Exact Storage reverse parity remains UNPROVEN: normal API uploads create destination versions that need not equal Oracle's row locators. Do not rewrite versions/rows, skip files, invent managed-cloud capabilities or waive final zero-loss/restore/reverse/release checks. No additional IAM/paid service/production/DNS/provider/secret authority, merge or used-slot replay is implied.
+
 ## 2 December compatible WebSocket security repair — source proof only
 
 - Preserve the actual publication audit FAIL for GHSA-37g9-w4hg-h9qr; the earlier zero-finding audit is historical. Patch only existing compatible ws leaves:7.5.13→7.5.14 and8.22.0→8.23.0, no parent/override/exception/workflow change. Actual incremental install,27 focused cases, fresh audit and registry signatures PASS; the initial NEW text-frame fixture failure remains sealed. ws7 strings and ws8 Buffers are handled without changing prior assertions/deadlines. See `docs/evidence/oracle-p8-ws-security-20261202.json`.

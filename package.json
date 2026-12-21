@@ -37,7 +37,7 @@
   "overrides": {
     "postcss-selector-parser": "7.1.6",
     "@vercel/cli-config": { "zod": "$zod" },
-    "@vercel/queue": { "minimatch": "11.0.9" }
+    "@vercel/queue": { "minimatch": "11.0.10" }
   },
   "dependencies": {
     "@sparticuz/chromium": "^149.0.0",

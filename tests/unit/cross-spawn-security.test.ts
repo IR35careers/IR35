@@ -39,11 +39,11 @@ describe("patched cross-spawn in existing consumers", () => {
     for (const [path, row] of rows) {
       expect(row.version, path).toMatch(/^\d+\.\d+\.\d+$/);
       const [major, minor, patch] = row.version!.split(".").map(Number);
-      expect(major > 7 || (major === 7 && minor >= 1) || (major === 6 && (minor > 0 || patch >= 7)), path).toBe(true);
+      expect(major > 7 || (major === 7 && (minor > 1 || (minor === 1 && patch >= 1))) || (major === 6 && (minor > 0 || patch >= 8)), path).toBe(true);
     }
     const installed = JSON.parse(readFileSync(require.resolve("cross-spawn/package.json"), "utf8")) as { version: string };
     expect(installed.version).toBe(lock.packages["node_modules/cross-spawn"].version);
-    expect(installed.version).toBe("7.1.0");
+    expect(installed.version).toBe("7.1.1");
   });
 
   it("patches both the real production Queue-to-execa path and ESLint without a parent major or shim", () => {
@@ -61,10 +61,10 @@ describe("patched cross-spawn in existing consumers", () => {
       if (index + 1 < chain.length) expect(row.dependencies?.[chain[index + 1]], name).toBeTruthy();
     }
     const producerResolution = JSON.parse(readFileSync(from.resolve("cross-spawn/package.json"), "utf8")) as { version: string };
-    expect(producerResolution.version).toBe("7.1.0");
+    expect(producerResolution.version).toBe("7.1.1");
     const fromEslint = createRequire(require.resolve("eslint"));
     const lintResolution = JSON.parse(readFileSync(fromEslint.resolve("cross-spawn/package.json"), "utf8")) as { version: string };
-    expect(lintResolution.version).toBe("7.1.0");
+    expect(lintResolution.version).toBe("7.1.1");
     expect(lock.packages["node_modules/execa"].version).toBe("5.1.1");
     expect(lock.packages["node_modules/execa"].dependencies?.["cross-spawn"]).toBe("^7.0.3");
     expect(lock.packages["node_modules/eslint"].dependencies?.["cross-spawn"]).toBe("^7.0.6");

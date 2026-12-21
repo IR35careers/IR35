@@ -111,6 +111,8 @@ jobs:
           fixture_image=$(docker inspect --format '{{.Image}}' "$POSTGRES_CONTAINER")
           test "$(docker image inspect --format '{{.Architecture}}' "$fixture_image")" = arm64
           python3 infra/oracle/pg17_role_restore_fixture.py --image "$fixture_image"
+      - name: Compile pinned Storage rollback diagnostic prerequisite without publication
+        run: python3 infra/oracle/storage_reverse_contract_build.py --ci-build
       - name: Redacted standby diagnostics and cleanup
         if: always()
         run: |

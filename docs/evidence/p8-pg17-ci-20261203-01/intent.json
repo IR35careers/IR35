@@ -1,0 +1,15 @@
+{
+  "createdAt": "2026-12-03T13:56:11.839582+00:00",
+  "head": "5738e6af6fa47fe21c2cc03de20937f838bdc429",
+  "jobIds": {
+    "amd64": 144297062489,
+    "arm64": 144297059107
+  },
+  "nativeOrCloudCalls": 0,
+  "operation": "read-public-exact-head-ci-only",
+  "runIds": [
+    47118827377,
+    47118827396,
+    47118827398
+  ]
+}
