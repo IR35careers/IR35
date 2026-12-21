@@ -1,0 +1,99 @@
+"""Private Unix sockets only, synthetic DBs. No Docker/OCI or user settings."""
+from pathlib import Path
+import json, hashlib, os, subprocess as sp, sys, tempfile, contextlib
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'infra/oracle'))
+import backup_fidelity as f
+import backup_snapshots as bs
+from live_comparison import _stream
+
+TOKEN='20261221t110000z_12345678'
+PACKAGE='postgresql-17=17.12-1.pgdg24.04+1'
+DIGEST='b514c145a5bab6a984ffb9c457f590fce79d574a68e7b8672c6511030f803428'
+PSQL='/usr/lib/postgresql/17/bin/psql'
+def execute(args,sql=None):
+    return sp.run(args,input=sql,check=True,capture_output=True,timeout=120,env=bs.ENVIRONMENT).stdout
+
+class Local(f.SnapshotQueryTransport):
+    def __init__(self, path, side):
+        self.path=path
+        self.side=side
+    def cmd(self, db):
+        return [PSQL,'-XqAt','--no-password','-h',str(self.path),'-U','postgres','-d',db,'-v','ON_ERROR_STOP=1']
+    def check(self, endpoint):
+        assert self.ep==endpoint and self.child.poll() is None
+    def query(self, ep, cmd, sql, *, timeout, maximum_bytes):
+        self.check(ep)
+        assert cmd==ep.command
+        return _stream(self.cmd(ep.database),sql,False,maximum_bytes)
+    def fingerprint(self, ep, cmd, sql, *, timeout, maximum_bytes):
+        self.check(ep)
+        assert cmd==ep.command
+        return _stream(self.cmd(ep.database),sql,True,maximum_bytes)
+    def collect(self):
+        endpoints,values={},{}
+        for part in bs.DATABASES:
+            db=bs.DATABASES[part] if self.side=='source' else f.target_names(TOKEN)['database' if part=='database' else 'queueDatabase']
+            with sp.Popen(self.cmd(db),stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.PIPE,env=bs.ENVIRONMENT) as p:
+                self.child=p
+                p.stdin.write(bs.OPEN_SQL)
+                p.stdin.flush()
+                try:
+                    assert p.stdout.readline().strip()==b'170012'
+                    assert p.stdout.readline()==b'on\n'
+                    assert p.stdout.readline()==b'repeatable read\n'
+                    token=p.stdout.readline().strip().decode()
+                    self.ep=endpoints[part]=f.Endpoint(self.side,part,token,*((TOKEN,'/usr/lib/postgresql/17/bin','postgres') if self.side=='target' else ()))
+                    values[part]=f.collect(self.ep,self)
+                finally:
+                    out,err=p.communicate(bs.CLOSE_SQL,timeout=10)
+                    assert p.returncode==0 and not out and not err
+        return endpoints,values
+
+@contextlib.contextmanager
+def server(root, side):
+    path=root/side
+    path.mkdir(mode=0o700)
+    data=path/'data'
+    bindir=root/'pkg/usr/lib/postgresql/17/bin'
+    execute([bindir/'initdb','-D',data,'-U','postgres','--no-locale','-E','UTF8','--auth-local=trust','--auth-host=reject','--no-sync'])
+    ctl=[bindir/'pg_ctl','-w','-D',data]
+    args="-c listen_addresses='' -c unix_socket_permissions=0700 -k "+str(path)+" -c shared_buffers=16MB -c jit=off"
+    execute(ctl+['-l',str(path/'synthetic.log'),'-o',args,'start'])
+    try:
+        local=Local(path,side)
+        app='ir35_p5_app' if side=='source' else f.target_names(TOKEN)['database']
+        execute(local.cmd('postgres'),('CREATE DATABASE '+app+';').encode())
+        execute(local.cmd('postgres'),"""CREATE SCHEMA queue;
+CREATE TYPE queue.state AS ENUM ('waiting','done');
+CREATE TABLE queue.jobs(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, payload text, state queue.state);
+ALTER TABLE queue.jobs ENABLE ROW LEVEL SECURITY;
+CREATE POLICY visibility ON queue.jobs FOR SELECT USING(state='waiting');
+INSERT INTO queue.jobs(payload,state) VALUES ('É 🤖 東京','waiting'),(NULL,'done');
+""".encode())
+        yield local
+    finally:
+        execute(ctl+['-m','fast','stop'])
+        assert not (data/'postmaster.pid').exists()
+
+with tempfile.TemporaryDirectory(prefix='ir35-pg17-') as tmp:
+    root=Path(tmp)
+    sp.run(['apt-get','download',PACKAGE],cwd=root,timeout=120,check=True,env=bs.ENVIRONMENT)
+    deb,=root.glob('*.deb')
+    assert hashlib.sha256(deb.read_bytes()).hexdigest()==DIGEST
+    execute(['dpkg-deb','-x',deb,root/'pkg'])
+    print('package verified',flush=True)
+    with server(root,'source') as src,server(root,'target') as dst:
+        a,b=src.collect()
+        c,d=dst.collect()
+        report=f.compare(b,d,source_endpoints=a,target_endpoints=c)
+        assert report['status']=='SUPPLEMENTAL_MATCH'
+        assert b['queue']['data'][0]['rows']=='2'
+        execute(dst.cmd('postgres'),b"UPDATE queue.jobs SET payload='changed' WHERE id=1;")
+        e,g=dst.collect()
+        try:
+            f.compare(b,g,source_endpoints=a,target_endpoints=e)
+        except f.FidelityError as exc:
+            assert str(exc)=='SupplementalMismatch_queue'
+        else:
+            raise AssertionError('Expected mismatch')
+print(json.dumps(dict(positive=report,negative='EXPECTED_MISMATCH_DETECTED',bothClustersStopped=True)))

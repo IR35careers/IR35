@@ -1,5 +1,11 @@
 # IR35Careers delivery checklist
 
+## 21 December — PostgreSQL comparison and Vite repair
+
+Two local PostgreSQL 17.12 clusters on private Unix sockets matched on database configuration, queue objects, two rows (including Unicode and a null), sequence state and ordered COPY fingerprints. A single target-only payload change then produced the required `SupplementalMismatch_queue`. Both servers stopped and the temporary clusters were removed. [Result and limitations](evidence/p8-pg17-comparison-20261221-01/result.json) · [exact synthetic fixture](evidence/p8-pg17-comparison-20261221-01/fixture.py.txt). The fixture used the actual catalog SQL and streaming reader, with local socket connections, not Docker or Oracle. The eight additional offline tests check target ownership, lease expiry/replacement, command restrictions, binary framing, stderr and cluster identity. This does not prove a full encrypted restore, HBA, Storage, a writer freeze or cutover readiness.
+
+GitHub reported 10/11 successes for `32b748d`, including the [native ARM compilation](https://github.com/IR35careers/IR35/actions/runs/50783918004) and all three browser projects. The [remaining failure](https://github.com/IR35careers/IR35/actions/runs/50783917995/job/156717034521) was [Vite GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7). The 8.2.6 repair updates only development dependencies, including the required Rolldown 1.2.19 binding set. No exception or workflow change. The new installed-version test caught a stale 8.2.4 installation despite the local npm hidden lock showing 8.2.6 (42/43; evidence manifest `061e2ea9ed4c31933fb90bc9ffad781a41cbb0e096f5ed084eed020acee5b552`). An isolated npm ci passed the unchanged 43/43 focused cases and dependency audit. Use a clean installation for this candidate; the original worktree's cached node_modules is not release evidence.
+
 ## 21 December — public service reachable; Oracle not yet serving traffic
 
 At 10:45 UTC the public homepage, jobs list and admin origin returned HTTP 200 on Vercel. Both Oracle staging origins returned 401 with no-store and noindex. These are public availability checks, not proof of sign-in, writes, recoverability or cutover.

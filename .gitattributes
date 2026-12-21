@@ -58,3 +58,8 @@ infra/oracle/backup_fidelity.py text eol=lf
 infra/oracle/tests/test_backup_fidelity.py text eol=lf
 docs/evidence/p8-pg17-ci-20261203-01/** -text
 docs/evidence/p8-new-components-20261216-01/** -text
+infra/oracle/live_comparison.py text eol=lf
+infra/oracle/target_snapshots.py text eol=lf
+infra/oracle/tests/test_target_snapshots.py text eol=lf
+infra/oracle/tests/test_live_comparison.py text eol=lf
+docs/evidence/p8-pg17-comparison-20261221-01/** -text

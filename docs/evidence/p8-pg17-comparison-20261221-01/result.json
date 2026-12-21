@@ -1,0 +1,21 @@
+{
+  "observation": "2026-12-21",
+  "scope": "Two isolated local PostgreSQL 17.12 clusters, synthetic data, Unix sockets only",
+  "fixtureOriginalPath": ".codex-tmp/pg17_synthetic_01.py",
+  "fixtureSHA256": "50576e72cf5cace92aa0de7f08fb2237fb14d6b3339a4659ea1b8b841ac89225",
+  "packageSHA256": "b514c145a5bab6a984ffb9c457f590fce79d574a68e7b8672c6511030f803428",
+  "positive": {
+    "status": "SUPPLEMENTAL_MATCH",
+    "database": {"aclEntries": 5, "sha256": "17bd4d97b4ae67bbfb29196aea28aff7cba4799d0aaf4757fc121d5201ac307f"},
+    "queue": {"schemas": 2, "relations": 3, "dataRelations": 1, "rows": 2, "sequences": 1, "aclEntries": 5, "catalogObjects": 1094, "sha256": "5bffde9576bb652a41101f74173eb2b76781f1b37f25bd7e851c1cfd30848ed6"}
+  },
+  "negative": "Single synthetic target payload change rejected: SupplementalMismatch_queue",
+  "bothClustersStopped": true,
+  "exitCode": 0,
+  "usesActualSqlAndPipeReader": true,
+  "usesLocalFixtureTransportNotDocker": true,
+  "customerData": false,
+  "nativeOracleBackupRestoreVerified": false,
+  "fullVerificationPassed": false,
+  "phaseComplete": false
+}
